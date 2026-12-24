@@ -1,0 +1,130 @@
+{
+  "format": "OAPF 1.0",
+  "meaning": {
+    "open": "Correct. A reader opens it.",
+    "faulty": "Not correct. A checker reports it. A reader shows the rest of the page, says that something could not be shown, and does not stop.",
+    "refuse": "A reader does not open it, and says why. A checker reports it too, except required-extension.oapf, which is correct but only for programs that know the extension."
+  },
+  "tests": [
+    {
+      "file": "open/plain-rows.oapf",
+      "expect": "open",
+      "why": "The usual case. Four rows with a dashed guide line, and one top line on the first row only."
+    },
+    {
+      "file": "open/every-item.oapf",
+      "expect": "open",
+      "why": "Every kind of printed item in section 4, with most of the members."
+    },
+    {
+      "file": "open/every-content.oapf",
+      "expect": "open",
+      "why": "Every kind of content in section 5. Color is under the grid lines, the highlighter is under everything, and one ink stroke has four numbers for each point."
+    },
+    {
+      "file": "open/later-minor-version.oapf",
+      "expect": "open",
+      "why": "Made with a later 1.x version. A reader opens it and ignores the members it does not know."
+    },
+    {
+      "file": "open/unknown-item-with-fallback.oapf",
+      "expect": "open",
+      "why": "One item is of a type no reader knows. Its fallback, five lines, is painted."
+    },
+    {
+      "file": "open/two-sheets-three-pages.oapf",
+      "expect": "open",
+      "why": "Page 2 has other paper, wider than high. An importer that has one design for all pages must say so."
+    },
+    {
+      "file": "open/other-languages.oapf",
+      "expect": "open",
+      "why": "Right to left, with letters from several scripts."
+    },
+    {
+      "file": "open/information-to-keep.oapf",
+      "expect": "open",
+      "why": "Has tags, authors, a license and an extension. A program that saves the document again keeps them."
+    },
+    {
+      "file": "open/defaults.oapf",
+      "expect": "open",
+      "why": "Nothing but what is required: one blank white page."
+    },
+    {
+      "file": "open/collection.oapf",
+      "expect": "open",
+      "why": "Two documents in one file."
+    },
+    {
+      "file": "faulty/missing-item.oapf",
+      "expect": "faulty",
+      "why": "Words are typed in an item that is not there."
+    },
+    {
+      "file": "faulty/square-off-the-grid.oapf",
+      "expect": "faulty",
+      "why": "A colored square is outside the grid."
+    },
+    {
+      "file": "faulty/uneven-cells.oapf",
+      "expect": "faulty",
+      "why": "The list of squares has an odd number of values."
+    },
+    {
+      "file": "faulty/uneven-ink.oapf",
+      "expect": "faulty",
+      "why": "The points do not come out even with the channels."
+    },
+    {
+      "file": "faulty/unknown-pen.oapf",
+      "expect": "faulty",
+      "why": "A line asks for a pen that is not there."
+    },
+    {
+      "file": "faulty/same-id-twice.oapf",
+      "expect": "faulty",
+      "why": "Two items have the same id."
+    },
+    {
+      "file": "faulty/no-name.oapf",
+      "expect": "faulty",
+      "why": "A grid has neither a name nor a description."
+    },
+    {
+      "file": "faulty/wrong-color.oapf",
+      "expect": "faulty",
+      "why": "A color is written as a word."
+    },
+    {
+      "file": "refuse/next-major-version.oapf",
+      "expect": "refuse",
+      "why": "Version 2 may mean something else by the same names."
+    },
+    {
+      "file": "refuse/required-extension.oapf",
+      "expect": "refuse",
+      "why": "Needs an extension that no reader knows."
+    },
+    {
+      "file": "refuse/no-version.oapf",
+      "expect": "refuse",
+      "why": "JSON, but not an OAPF file."
+    },
+    {
+      "file": "refuse/no-size.oapf",
+      "expect": "refuse",
+      "why": "The paper has no size."
+    },
+    {
+      "file": "refuse/missing-sheet.oapf",
+      "expect": "refuse",
+      "why": "The only page asks for a sheet that is not there."
+    },
+    {
+      "file": "refuse/not-json.oapf",
+      "expect": "refuse",
+      "why": "The file is cut off in the middle."
+    }
+  ]
+}

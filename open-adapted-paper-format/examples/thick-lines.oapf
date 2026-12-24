@@ -1,0 +1,183 @@
+{
+  "oapf": "1.0",
+  "kind": "paper",
+  "id": "8d4d33b3-1e05-40d6-a551-77964b8f8d5f",
+  "title": "Thick lines, edge to edge",
+  "language": "en",
+  "created": "2026-12-24T02:30:22.947Z",
+  "modified": "2026-12-24T02:30:22.947Z",
+  "generator": {
+    "name": "ClearLine Paper Studio",
+    "version": "2.12.0"
+  },
+  "sheets": {
+    "sheet-1": {
+      "size": {
+        "width": 215.9,
+        "height": 279.4,
+        "name": "US Letter"
+      },
+      "color": "#ffffff",
+      "font": {
+        "family": [
+          "Arial",
+          "Helvetica",
+          "sans-serif"
+        ]
+      },
+      "description": "US Letter, portrait, 215.9 mm (8.50 in) wide and 279.4 mm (11.00 in) high. White paper. No name, date, title or page number.",
+      "pens": {
+        "main": {
+          "color": "#000000",
+          "width": 1.411
+        },
+        "end": {
+          "color": "#000000",
+          "width": 1.411
+        }
+      },
+      "items": [
+        {
+          "type": "ruling",
+          "id": "s5f4b7y5",
+          "name": "Full Page",
+          "description": "Lined writing paper with 13 rows, each 20 mm (0.79 in) high. Main lines are black, solid, 4 point. Each row has no guide lines, and is open at both ends.",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 215.9,
+            "height": 260
+          },
+          "rows": {
+            "count": 13,
+            "height": 20,
+            "gap": 0
+          },
+          "lines": [
+            {
+              "at": 1,
+              "pen": "main",
+              "role": "base"
+            }
+          ],
+          "writing": {
+            "x": 1.6,
+            "width": 212.7,
+            "size": 12.4,
+            "color": "#000000",
+            "baseline": 17.993
+          }
+        }
+      ],
+      "extensions": {
+        "clearline:design": {
+          "paperSize": "letter",
+          "customW": 215.9,
+          "customH": 279.4,
+          "orientation": "portrait",
+          "pageCount": 1,
+          "layoutMode": "full",
+          "zoneGap": 6,
+          "splitV": 50,
+          "splitH": 50,
+          "zones": [
+            {
+              "uid": "s5f4b7y5",
+              "type": "lined",
+              "label": "",
+              "borderShow": false,
+              "borderColor": "#000000",
+              "borderWidth": 2,
+              "borderPattern": "solid",
+              "graphSize": 10,
+              "graphColor": "#333333",
+              "graphWidth": 0.75,
+              "graphPattern": "solid",
+              "graphFitMode": "snap",
+              "graphMajorEvery": 5,
+              "graphMajorWidth": 1.75,
+              "graphMajorColor": "#000000",
+              "graphCenterAxes": false,
+              "graphAxisColor": "#000000",
+              "graphAxisWidth": 2.75,
+              "graphAxisArrows": true,
+              "graphShowOrigin": true,
+              "graphShowQuadrants": false,
+              "graphNumSides": {
+                "left": false,
+                "right": false,
+                "top": false,
+                "bottom": false,
+                "centerX": false,
+                "centerY": false
+              },
+              "graphNumOrder": "asc",
+              "graphNumCustom": "",
+              "graphNumStart": 1,
+              "graphNumAlign": "lines",
+              "graphNumSize": 10,
+              "graphNumColor": "#000000",
+              "lineColorOverride": false,
+              "customLineColor": "#000000",
+              "spacingOverride": false,
+              "customLineSpacing": 18
+            }
+          ],
+          "lineSpacing": 20,
+          "lineGap": 0,
+          "lineWidth": 4,
+          "lineOpacity": 100,
+          "linePattern": "solid",
+          "showTopLine": false,
+          "lineEndMode": "snap",
+          "sublineMode": "none",
+          "sublineOverride": false,
+          "sublinePattern": "dotted",
+          "sublineWidth": 1.25,
+          "sublineOpacity": 65,
+          "sublineColor": "#333333",
+          "edgeToEdge": true,
+          "marginTop": 14,
+          "marginBottom": 14,
+          "marginLeft": 14,
+          "marginRight": 14,
+          "showLeftMargin": false,
+          "leftMarginOffset": 22,
+          "leftMarginWidth": 2,
+          "leftMarginPattern": "solid",
+          "leftMarginFieldOn": false,
+          "leftMarginTextSize": 10,
+          "leftMarginSubLines": 1,
+          "closeLeftEnds": false,
+          "closeRightEnds": false,
+          "fieldNameOn": false,
+          "fieldDateOn": false,
+          "fieldTitleOn": false,
+          "fieldPageNumOn": false,
+          "fieldNameLabel": "Name:",
+          "fieldDateLabel": "Date:",
+          "fieldTitleLabel": "Title:",
+          "pageNumPos": "bottom-right",
+          "fieldStyleOverride": false,
+          "fieldShape": "underline",
+          "fieldPattern": "solid",
+          "fieldColor": "#000000",
+          "fieldTextColor": "#000000",
+          "fieldWidth": 2,
+          "fieldFontSize": 14,
+          "bgColor": "#ffffff",
+          "mainLineColor": "#000000",
+          "leftMarginColor": "#cc0000",
+          "endCapColor": "#000000",
+          "labelTextColor": "#000000",
+          "paperFont": "arial"
+        }
+      }
+    }
+  },
+  "pages": [
+    {
+      "sheet": "sheet-1"
+    }
+  ]
+}

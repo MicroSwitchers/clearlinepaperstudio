@@ -1,0 +1,10 @@
+# Settings for web hosts that use Apache. Other hosts ignore this file.
+AddType application/manifest+json .webmanifest
+AddType application/vnd.oapf+json .oapf
+AddDefaultCharset UTF-8
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "no-referrer"
+  Header set Content-Security-Policy "frame-ancestors 'self'"
+  Header set Cache-Control "no-cache"
+</IfModule>

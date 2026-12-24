@@ -1,0 +1,272 @@
+{
+  "oapf": "1.0",
+  "id": "oapf-test-every-item",
+  "title": "Every item",
+  "sheets": {
+    "a": {
+      "size": {
+        "width": 210,
+        "height": 297,
+        "name": "A4"
+      },
+      "description": "Every item",
+      "pens": {
+        "main": {
+          "color": "#000000",
+          "width": 0.7
+        },
+        "guide": {
+          "color": "#666666",
+          "width": 0.35,
+          "dash": [
+            2.8,
+            1.75
+          ]
+        }
+      },
+      "items": [
+        {
+          "type": "text",
+          "id": "head",
+          "role": "heading",
+          "text": "Page {page} of {pages}",
+          "x": 105,
+          "baseline": 14,
+          "size": 6,
+          "weight": 700,
+          "align": "center"
+        },
+        {
+          "type": "line",
+          "from": [
+            60,
+            25
+          ],
+          "to": [
+            120,
+            25
+          ],
+          "pen": "main"
+        },
+        {
+          "type": "field",
+          "id": "name",
+          "purpose": "name",
+          "name": "Name",
+          "box": {
+            "x": 60,
+            "y": 17,
+            "width": 60,
+            "height": 10
+          },
+          "writing": {
+            "x": 61,
+            "width": 58,
+            "size": 5,
+            "baseline": 24
+          }
+        },
+        {
+          "type": "ruling",
+          "id": "rows",
+          "name": "Writing lines",
+          "description": "Four rows, 20 mm apart.",
+          "box": {
+            "x": 20,
+            "y": 40,
+            "width": 170,
+            "height": 78
+          },
+          "rows": {
+            "count": 4,
+            "height": 18,
+            "gap": 2
+          },
+          "lines": [
+            {
+              "at": 0.5,
+              "pen": "guide",
+              "role": "guide"
+            },
+            {
+              "at": 0,
+              "pen": "main",
+              "role": "top",
+              "rows": "first"
+            },
+            {
+              "at": 1,
+              "pen": "main",
+              "role": "base"
+            }
+          ],
+          "writing": {
+            "x": 45,
+            "width": 140,
+            "size": 10,
+            "baseline": 15.5
+          },
+          "ends": {
+            "left": "main",
+            "right": "main"
+          },
+          "verticals": [
+            {
+              "x": 42,
+              "pen": {
+                "color": "#c00000",
+                "width": 0.7
+              },
+              "role": "margin"
+            }
+          ],
+          "margin": {
+            "x": 21,
+            "width": 20,
+            "size": 4,
+            "y": 1,
+            "height": 9,
+            "parts": 2,
+            "pen": "guide"
+          }
+        },
+        {
+          "type": "grid",
+          "id": "graph",
+          "name": "Graph",
+          "box": {
+            "x": 20,
+            "y": 140,
+            "width": 100,
+            "height": 80
+          },
+          "origin": [
+            20,
+            140
+          ],
+          "columns": 10,
+          "rows": 8,
+          "cell": {
+            "width": 10,
+            "height": 10
+          },
+          "pen": "guide",
+          "major": {
+            "pen": "main",
+            "columns": [
+              0,
+              5,
+              10
+            ],
+            "rows": [
+              0,
+              4,
+              8
+            ]
+          },
+          "axes": {
+            "column": 5,
+            "row": 4,
+            "pen": {
+              "color": "#1d4ed8",
+              "width": 1
+            },
+            "arrow": {
+              "length": 3,
+              "width": 4
+            },
+            "dot": 1.2
+          },
+          "labels": [
+            {
+              "text": "5",
+              "x": 118,
+              "baseline": 186,
+              "size": 4,
+              "align": "right",
+              "background": {
+                "x": 114,
+                "y": 182,
+                "width": 5,
+                "height": 5,
+                "color": "#ffffff"
+              }
+            }
+          ],
+          "writing": {
+            "x": 22,
+            "width": 96,
+            "size": 5,
+            "y": 142,
+            "height": 76
+          }
+        },
+        {
+          "type": "space",
+          "id": "drawing",
+          "purpose": "drawing",
+          "name": "Drawing space",
+          "box": {
+            "x": 130,
+            "y": 140,
+            "width": 60,
+            "height": 80
+          }
+        },
+        {
+          "type": "rect",
+          "of": "drawing",
+          "role": "border",
+          "x": 130,
+          "y": 140,
+          "width": 60,
+          "height": 80,
+          "pen": "main"
+        },
+        {
+          "type": "ellipse",
+          "x": 20,
+          "y": 235,
+          "width": 40,
+          "height": 25,
+          "pen": "main",
+          "fill": "#fff176"
+        },
+        {
+          "type": "ellipse",
+          "x": 65,
+          "y": 235,
+          "width": 10,
+          "height": 10,
+          "fill": "#1d4ed8"
+        },
+        {
+          "type": "path",
+          "d": "M80 260 L100 235 L120 260 Z",
+          "pen": "main"
+        },
+        {
+          "type": "image",
+          "id": "dot",
+          "description": "A small red square",
+          "x": 130,
+          "y": 235,
+          "width": 25,
+          "height": 25,
+          "resource": "red"
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "sheet": "a"
+    }
+  ],
+  "resources": {
+    "red": {
+      "type": "image/png",
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg=="
+    }
+  }
+}

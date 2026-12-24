@@ -1,0 +1,16 @@
+{
+  "oapf": "1.0",
+  "sheets": {
+    "a": {
+      "size": {
+        "width": 100,
+        "height": 100
+      }
+    }
+  },
+  "pages": [
+    {
+      "sheet": "a"
+    }
+  ]
+}

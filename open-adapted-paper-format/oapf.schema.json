@@ -1,0 +1,1537 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Open Adapted Paper Format (OAPF) by ClearLine Paper Studio, licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "title": "Open Adapted Paper Format (OAPF) 1.0",
+  "description": "See SPECIFICATION.md",
+  "type": "object",
+  "properties": {
+    "oapf": {
+      "type": "string",
+      "pattern": "^1\\.\\d+$"
+    },
+    "kind": {
+      "enum": [
+        "paper",
+        "template",
+        "collection"
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "folder": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "description": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "direction": {
+      "enum": [
+        "ltr",
+        "rtl"
+      ]
+    },
+    "created": {
+      "$ref": "#/$defs/date"
+    },
+    "modified": {
+      "$ref": "#/$defs/date"
+    },
+    "generator": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "license": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "derivedFrom": {
+      "type": "string"
+    },
+    "sheets": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/sheet"
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/page"
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "image/png",
+              "image/jpeg",
+              "image/svg+xml"
+            ]
+          },
+          "data": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "data"
+        ]
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#"
+      }
+    },
+    "extensions": {
+      "$ref": "#/$defs/extensions"
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "oapf"
+  ],
+  "if": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "const": "collection"
+      }
+    },
+    "required": [
+      "kind"
+    ]
+  },
+  "then": {
+    "required": [
+      "documents"
+    ]
+  },
+  "else": {
+    "required": [
+      "sheets",
+      "pages"
+    ]
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "x and y in millimeters from the top left corner"
+    },
+    "penObject": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "dash": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2
+        },
+        "cap": {
+          "enum": [
+            "butt",
+            "round"
+          ]
+        }
+      },
+      "required": [
+        "color",
+        "width"
+      ]
+    },
+    "pen": {
+      "oneOf": [
+        {
+          "type": "string",
+          "description": "A name in the sheet's pens"
+        },
+        {
+          "$ref": "#/$defs/penObject"
+        }
+      ]
+    },
+    "box": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ]
+    },
+    "extensions": {
+      "type": "object",
+      "properties": {},
+      "propertyNames": {
+        "pattern": "^[^:]+:.+$"
+      }
+    },
+    "writing": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "baseline": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "lineHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "x",
+        "width",
+        "size"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "baseline"
+          ]
+        },
+        {
+          "required": [
+            "y",
+            "height"
+          ]
+        }
+      ]
+    },
+    "label": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "baseline": {
+          "type": "number"
+        },
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "weight": {
+          "enum": [
+            400,
+            700
+          ]
+        },
+        "align": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "background": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/box"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "$ref": "#/$defs/color"
+                }
+              },
+              "required": [
+                "color"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "text",
+        "x",
+        "baseline",
+        "size"
+      ]
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "of": {
+          "type": "string"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        },
+        "fallback": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "description": "What is printed. Types not listed here are allowed; readers paint their fallback.",
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "text"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "x",
+              "baseline",
+              "size"
+            ],
+            "allOf": [
+              {
+                "$ref": "#/$defs/label"
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "line"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "$ref": "#/$defs/point"
+              },
+              "to": {
+                "$ref": "#/$defs/point"
+              },
+              "pen": {
+                "$ref": "#/$defs/pen"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "pen"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "rect"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "pen": {
+                "$ref": "#/$defs/pen"
+              },
+              "fill": {
+                "$ref": "#/$defs/color"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "ellipse"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "pen": {
+                "$ref": "#/$defs/pen"
+              },
+              "fill": {
+                "$ref": "#/$defs/color"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "path"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "d": {
+                "type": "string"
+              },
+              "pen": {
+                "$ref": "#/$defs/pen"
+              },
+              "fill": {
+                "$ref": "#/$defs/color"
+              }
+            },
+            "required": [
+              "d"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "field"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "purpose": {
+                "type": "string"
+              },
+              "box": {
+                "$ref": "#/$defs/box"
+              },
+              "writing": {
+                "$ref": "#/$defs/writing"
+              }
+            },
+            "required": [
+              "id",
+              "box"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "name"
+                ]
+              },
+              {
+                "required": [
+                  "description"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "ruling"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "box": {
+                "$ref": "#/$defs/box"
+              },
+              "rows": {
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "gap": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "count",
+                  "height"
+                ]
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "at": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "pen": {
+                      "$ref": "#/$defs/pen"
+                    },
+                    "role": {
+                      "type": "string"
+                    },
+                    "rows": {
+                      "enum": [
+                        "all",
+                        "first"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "pen"
+                  ]
+                }
+              },
+              "ends": {
+                "type": "object",
+                "properties": {
+                  "left": {
+                    "$ref": "#/$defs/pen"
+                  },
+                  "right": {
+                    "$ref": "#/$defs/pen"
+                  }
+                }
+              },
+              "verticals": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "pen": {
+                      "$ref": "#/$defs/pen"
+                    },
+                    "role": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "pen"
+                  ]
+                }
+              },
+              "writing": {
+                "$ref": "#/$defs/writing"
+              },
+              "margin": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/writing"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "parts": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "pen": {
+                        "$ref": "#/$defs/pen"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "box",
+              "rows"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "name"
+                ]
+              },
+              {
+                "required": [
+                  "description"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "grid"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "box": {
+                "$ref": "#/$defs/box"
+              },
+              "origin": {
+                "$ref": "#/$defs/point"
+              },
+              "columns": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "rows": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "cell": {
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "width",
+                  "height"
+                ]
+              },
+              "pen": {
+                "$ref": "#/$defs/pen"
+              },
+              "major": {
+                "type": "object",
+                "properties": {
+                  "pen": {
+                    "$ref": "#/$defs/pen"
+                  },
+                  "columns": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "required": [
+                  "pen"
+                ]
+              },
+              "axes": {
+                "type": "object",
+                "properties": {
+                  "column": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "row": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "pen": {
+                    "$ref": "#/$defs/pen"
+                  },
+                  "arrow": {
+                    "type": "object",
+                    "properties": {
+                      "length": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      }
+                    },
+                    "required": [
+                      "length",
+                      "width"
+                    ]
+                  },
+                  "dot": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "column",
+                  "row",
+                  "pen"
+                ]
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/label"
+                }
+              },
+              "writing": {
+                "$ref": "#/$defs/writing"
+              }
+            },
+            "required": [
+              "id",
+              "box",
+              "origin",
+              "columns",
+              "rows",
+              "cell",
+              "pen"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "name"
+                ]
+              },
+              {
+                "required": [
+                  "description"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "space"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "purpose": {
+                "enum": [
+                  "drawing",
+                  "empty"
+                ]
+              },
+              "box": {
+                "$ref": "#/$defs/box"
+              },
+              "writing": {
+                "$ref": "#/$defs/writing"
+              }
+            },
+            "required": [
+              "id",
+              "box"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "name"
+                ]
+              },
+              {
+                "required": [
+                  "description"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "image"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "resource": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height",
+              "resource",
+              "description"
+            ]
+          }
+        }
+      ]
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "description": "What a person put on a page.",
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "text"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "in": {
+                "type": "string"
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "part": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "place": {
+                "const": "margin"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "in",
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "fill"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "in": {
+                "type": "string"
+              },
+              "color": {
+                "$ref": "#/$defs/color"
+              },
+              "cells": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "column, row, column, row … from 0 at the top left"
+              }
+            },
+            "required": [
+              "in",
+              "color",
+              "cells"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "ink"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "layer": {
+                "const": "under"
+              },
+              "tool": {
+                "enum": [
+                  "pen",
+                  "highlighter"
+                ]
+              },
+              "pen": {
+                "$ref": "#/$defs/penObject"
+              },
+              "channels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "prefixItems": [
+                  {
+                    "const": "x"
+                  },
+                  {
+                    "const": "y"
+                  }
+                ],
+                "minItems": 2
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2
+              }
+            },
+            "required": [
+              "pen",
+              "points"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "dot"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "$ref": "#/$defs/point"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "color": {
+                "$ref": "#/$defs/color"
+              }
+            },
+            "required": [
+              "at",
+              "radius",
+              "color"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "line"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "$ref": "#/$defs/point"
+              },
+              "to": {
+                "$ref": "#/$defs/point"
+              },
+              "pen": {
+                "$ref": "#/$defs/penObject"
+              },
+              "head": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "pen"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "arrow"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "$ref": "#/$defs/point"
+              },
+              "to": {
+                "$ref": "#/$defs/point"
+              },
+              "pen": {
+                "$ref": "#/$defs/penObject"
+              },
+              "head": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "pen"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "rect"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "$ref": "#/$defs/point"
+              },
+              "to": {
+                "$ref": "#/$defs/point"
+              },
+              "pen": {
+                "$ref": "#/$defs/penObject"
+              },
+              "head": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "pen"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "ellipse"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "$ref": "#/$defs/point"
+              },
+              "to": {
+                "$ref": "#/$defs/point"
+              },
+              "pen": {
+                "$ref": "#/$defs/penObject"
+              },
+              "head": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "pen"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "label"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "$ref": "#/$defs/point"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "text": {
+                "type": "string"
+              },
+              "size": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "color": {
+                "$ref": "#/$defs/color"
+              },
+              "padding": {
+                "$ref": "#/$defs/point"
+              },
+              "lineHeight": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "background": {
+                "$ref": "#/$defs/color"
+              },
+              "pen": {
+                "$ref": "#/$defs/pen"
+              }
+            },
+            "required": [
+              "at",
+              "width",
+              "text",
+              "size"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "note"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "$ref": "#/$defs/point"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "text": {
+                "type": "string"
+              },
+              "size": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "color": {
+                "$ref": "#/$defs/color"
+              },
+              "padding": {
+                "$ref": "#/$defs/point"
+              },
+              "lineHeight": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "background": {
+                "$ref": "#/$defs/color"
+              },
+              "pen": {
+                "$ref": "#/$defs/pen"
+              }
+            },
+            "required": [
+              "at",
+              "width",
+              "text",
+              "size"
+            ]
+          }
+        }
+      ]
+    },
+    "sheet": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "width",
+            "height"
+          ]
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "font": {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "pens": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/penObject"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "required": [
+        "size"
+      ]
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "sheet": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/content"
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "required": [
+        "sheet"
+      ]
+    }
+  }
+}

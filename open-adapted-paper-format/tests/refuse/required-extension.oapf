@@ -1,0 +1,79 @@
+{
+  "oapf": "1.0",
+  "id": "oapf-test-required-extension",
+  "title": "Required extension",
+  "sheets": {
+    "a": {
+      "size": {
+        "width": 210,
+        "height": 297,
+        "name": "A4"
+      },
+      "description": "Required extension",
+      "pens": {
+        "main": {
+          "color": "#000000",
+          "width": 0.7
+        },
+        "guide": {
+          "color": "#666666",
+          "width": 0.35,
+          "dash": [
+            2.8,
+            1.75
+          ]
+        }
+      },
+      "items": [
+        {
+          "type": "ruling",
+          "id": "rows",
+          "name": "Writing lines",
+          "description": "Four rows, 20 mm apart.",
+          "box": {
+            "x": 20,
+            "y": 40,
+            "width": 170,
+            "height": 80
+          },
+          "rows": {
+            "count": 4,
+            "height": 20
+          },
+          "lines": [
+            {
+              "at": 0.5,
+              "pen": "guide",
+              "role": "guide"
+            },
+            {
+              "at": 0,
+              "pen": "main",
+              "role": "top",
+              "rows": "first"
+            },
+            {
+              "at": 1,
+              "pen": "main",
+              "role": "base"
+            }
+          ],
+          "writing": {
+            "x": 45,
+            "width": 140,
+            "size": 10,
+            "baseline": 17
+          }
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "sheet": "a"
+    }
+  ],
+  "requires": [
+    "example:secret"
+  ]
+}

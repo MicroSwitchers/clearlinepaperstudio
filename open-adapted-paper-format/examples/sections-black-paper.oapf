@@ -1,0 +1,750 @@
+{
+  "oapf": "1.0",
+  "kind": "paper",
+  "id": "9147e836-4870-4a9e-b7b8-6bd9d751264a",
+  "title": "Four sections on black paper",
+  "language": "en",
+  "created": "2026-12-23T22:36:37.398Z",
+  "modified": "2026-12-23T22:36:38.757Z",
+  "generator": {
+    "name": "ClearLine Paper Studio",
+    "version": "2.3.0"
+  },
+  "sheets": {
+    "sheet-1": {
+      "size": {
+        "width": 215.9,
+        "height": 279.4,
+        "name": "US Letter"
+      },
+      "color": "#000000",
+      "font": {
+        "family": [
+          "Arial",
+          "Helvetica",
+          "sans-serif"
+        ]
+      },
+      "description": "US Letter, portrait, 215.9 mm (8.50 in) wide and 279.4 mm (11.00 in) high. Black paper. Fields: “Name:”, “Date:”, page number at the bottom right.",
+      "pens": {
+        "field": {
+          "color": "#ffeb3b",
+          "width": 0.706
+        },
+        "border": {
+          "color": "#ffeb3b",
+          "width": 0.706
+        },
+        "grid": {
+          "color": "#ffeb3b",
+          "width": 0.265
+        },
+        "grid-major": {
+          "color": "#ffffff",
+          "width": 0.617
+        },
+        "main": {
+          "color": "#ffeb3b",
+          "width": 0.706
+        },
+        "end": {
+          "color": "#ffeb3b",
+          "width": 0.706
+        },
+        "guide": {
+          "color": "#a69926",
+          "width": 0.423,
+          "dash": [0.381, 0.931],
+          "cap": "round"
+        },
+        "margin": {
+          "color": "#00e5ff",
+          "width": 0.617
+        },
+        "margin-guide": {
+          "color": "#008999",
+          "width": 0.309,
+          "dash": [0.278, 0.679],
+          "cap": "round"
+        }
+      },
+      "items": [
+        {
+          "type": "text",
+          "id": "name-label",
+          "role": "field-label",
+          "text": "Name:",
+          "x": 14,
+          "baseline": 21.2,
+          "size": 4.586,
+          "weight": 700,
+          "align": "left",
+          "color": "#ffeb3b"
+        },
+        {
+          "type": "line",
+          "from": [29.518, 22.5],
+          "to": [129.351, 22.5],
+          "pen": "field"
+        },
+        {
+          "type": "field",
+          "id": "name",
+          "purpose": "name",
+          "name": "Name",
+          "box": {
+            "x": 29.518,
+            "y": 14,
+            "width": 99.833,
+            "height": 10
+          },
+          "writing": {
+            "x": 30.318,
+            "width": 98.233,
+            "size": 4.586,
+            "color": "#ffeb3b",
+            "baseline": 21.2
+          }
+        },
+        {
+          "type": "text",
+          "id": "date-label",
+          "role": "field-label",
+          "text": "Date:",
+          "x": 135.351,
+          "baseline": 21.2,
+          "size": 4.586,
+          "weight": 700,
+          "align": "left",
+          "color": "#ffeb3b"
+        },
+        {
+          "type": "line",
+          "from": [148.319, 22.5],
+          "to": [201.9, 22.5],
+          "pen": "field"
+        },
+        {
+          "type": "field",
+          "id": "date",
+          "purpose": "date",
+          "name": "Date",
+          "box": {
+            "x": 148.319,
+            "y": 14,
+            "width": 53.581,
+            "height": 10
+          },
+          "writing": {
+            "x": 149.119,
+            "width": 51.981,
+            "size": 4.586,
+            "color": "#ffeb3b",
+            "baseline": 21.2
+          }
+        },
+        {
+          "type": "text",
+          "id": "pagenum-label",
+          "role": "page-number",
+          "text": "Page {page} of {pages}",
+          "x": 201.9,
+          "baseline": 263.16,
+          "size": 4.586,
+          "weight": 700,
+          "align": "right",
+          "color": "#ffeb3b"
+        },
+        {
+          "type": "text",
+          "id": "suc1vrld-heading",
+          "role": "heading",
+          "text": "Drawing Space",
+          "x": 16.5,
+          "baseline": 34.086,
+          "size": 4.586,
+          "weight": 700,
+          "align": "left",
+          "color": "#ffeb3b"
+        },
+        {
+          "type": "space",
+          "id": "suc1vrld",
+          "purpose": "drawing",
+          "name": "Drawing Space",
+          "description": "Blank drawing space. It has a bright yellow solid border, 2 point.",
+          "box": {
+            "x": 14,
+            "y": 36.086,
+            "width": 89.95,
+            "height": 101.114
+          },
+          "writing": {
+            "x": 16.3,
+            "width": 85.35,
+            "size": 4.939,
+            "color": "#ffeb3b",
+            "y": 37.586,
+            "height": 98.114,
+            "lineHeight": 1.2
+          }
+        },
+        {
+          "type": "rect",
+          "of": "suc1vrld",
+          "role": "border",
+          "x": 14,
+          "y": 28,
+          "width": 89.95,
+          "height": 109.2,
+          "pen": "border"
+        },
+        {
+          "type": "text",
+          "id": "sip8i7f3-heading",
+          "role": "heading",
+          "text": "Writing Lines",
+          "x": 114.45,
+          "baseline": 34.086,
+          "size": 4.586,
+          "weight": 700,
+          "align": "left",
+          "color": "#ffeb3b"
+        },
+        {
+          "type": "grid",
+          "id": "sip8i7f3",
+          "name": "Writing Lines",
+          "description": "Graph grid, 9 across by 10 down, 10 mm (0.39 in) squares, in bright yellow. Every 5 squares there is a heavier white line. It has a bright yellow solid border, 2 point.",
+          "box": {
+            "x": 111.95,
+            "y": 36.086,
+            "width": 90,
+            "height": 100
+          },
+          "origin": [111.95, 36.086],
+          "columns": 9,
+          "rows": 10,
+          "cell": {
+            "width": 10,
+            "height": 10
+          },
+          "pen": "grid",
+          "major": {
+            "pen": "grid-major",
+            "columns": [5],
+            "rows": [0, 5]
+          },
+          "writing": {
+            "x": 114.25,
+            "width": 85.4,
+            "size": 4.939,
+            "color": "#ffeb3b",
+            "y": 37.586,
+            "height": 97,
+            "lineHeight": 1.2
+          }
+        },
+        {
+          "type": "rect",
+          "of": "sip8i7f3",
+          "role": "border",
+          "x": 111.95,
+          "y": 28,
+          "width": 90,
+          "height": 108.086,
+          "pen": "border"
+        },
+        {
+          "type": "ruling",
+          "id": "skd6g202",
+          "name": "Bottom Left",
+          "description": "Lined writing paper with 5 rows, each 18 mm (0.71 in) high with 2 mm (0.08 in) between rows. Main lines are bright yellow, solid, 2 point. Each row has a guide line at the middle, dotted, and is closed at both ends. A bright cyan margin line is 20 mm (0.79 in) from the left end of the lines, with space for notes beside it.",
+          "box": {
+            "x": 14,
+            "y": 145.2,
+            "width": 89.95,
+            "height": 98
+          },
+          "rows": {
+            "count": 5,
+            "height": 18,
+            "gap": 2
+          },
+          "lines": [
+            {
+              "at": 0.5,
+              "pen": "guide",
+              "role": "guide"
+            },
+            {
+              "at": 0,
+              "pen": "main",
+              "role": "top"
+            },
+            {
+              "at": 1,
+              "pen": "main",
+              "role": "base"
+            }
+          ],
+          "ends": {
+            "left": "end",
+            "right": "end"
+          },
+          "verticals": [
+            {
+              "x": 34,
+              "pen": "margin",
+              "role": "margin"
+            }
+          ],
+          "writing": {
+            "x": 36,
+            "width": 66.35,
+            "size": 21.014,
+            "color": "#ffeb3b",
+            "baseline": 17.431
+          },
+          "margin": {
+            "x": 15.4,
+            "width": 17,
+            "size": 3.528,
+            "color": "#ffeb3b",
+            "y": 0.353,
+            "height": 8.647,
+            "lineHeight": 1.2,
+            "parts": 2,
+            "pen": "margin-guide"
+          }
+        },
+        {
+          "type": "ruling",
+          "id": "skup02wo",
+          "name": "Bottom Right",
+          "description": "Lined writing paper with 5 rows, each 18 mm (0.71 in) high with 2 mm (0.08 in) between rows. Main lines are bright yellow, solid, 2 point. Each row has a guide line at the middle, dotted, and is closed at both ends. A bright cyan margin line is 16.2 mm (0.64 in) from the left end of the lines, with space for notes beside it.",
+          "box": {
+            "x": 111.95,
+            "y": 145.2,
+            "width": 89.95,
+            "height": 98
+          },
+          "rows": {
+            "count": 5,
+            "height": 18,
+            "gap": 2
+          },
+          "lines": [
+            {
+              "at": 0.5,
+              "pen": "guide",
+              "role": "guide"
+            },
+            {
+              "at": 0,
+              "pen": "main",
+              "role": "top"
+            },
+            {
+              "at": 1,
+              "pen": "main",
+              "role": "base"
+            }
+          ],
+          "ends": {
+            "left": "end",
+            "right": "end"
+          },
+          "verticals": [
+            {
+              "x": 128.141,
+              "pen": "margin",
+              "role": "margin"
+            }
+          ],
+          "writing": {
+            "x": 130.141,
+            "width": 70.159,
+            "size": 21.014,
+            "color": "#ffeb3b",
+            "baseline": 17.431
+          },
+          "margin": {
+            "x": 113.35,
+            "width": 13.191,
+            "size": 3.528,
+            "color": "#ffeb3b",
+            "y": 0.353,
+            "height": 8.647,
+            "lineHeight": 1.2,
+            "parts": 2,
+            "pen": "margin-guide"
+          }
+        }
+      ],
+      "extensions": {
+        "clearline:design": {
+          "paperSize": "letter",
+          "customW": 215.9,
+          "customH": 279.4,
+          "orientation": "portrait",
+          "pageCount": 1,
+          "layoutMode": "quad",
+          "zoneGap": 8,
+          "splitV": 50,
+          "splitH": 50,
+          "zones": [
+            {
+              "uid": "suc1vrld",
+              "type": "drawing",
+              "label": "Drawing Space",
+              "borderShow": true,
+              "borderColor": "#ffeb3b",
+              "borderWidth": 2,
+              "borderPattern": "solid",
+              "graphSize": 10,
+              "graphColor": "#ffeb3b",
+              "graphWidth": 0.75,
+              "graphPattern": "solid",
+              "graphFitMode": "snap",
+              "graphMajorEvery": 5,
+              "graphMajorWidth": 1.75,
+              "graphMajorColor": "#ffffff",
+              "graphCenterAxes": false,
+              "graphAxisColor": "#ffffff",
+              "graphAxisWidth": 2.75,
+              "graphAxisArrows": true,
+              "graphShowOrigin": true,
+              "graphShowQuadrants": false,
+              "graphNumSides": {
+                "left": false,
+                "right": false,
+                "top": false,
+                "bottom": false,
+                "centerX": false,
+                "centerY": false
+              },
+              "graphNumOrder": "asc",
+              "graphNumCustom": "",
+              "graphNumStart": 1,
+              "graphNumAlign": "lines",
+              "graphNumSize": 10,
+              "graphNumColor": "#ffeb3b",
+              "lineColorOverride": false,
+              "customLineColor": "#ffeb3b",
+              "spacingOverride": false,
+              "customLineSpacing": 18
+            },
+            {
+              "uid": "sip8i7f3",
+              "type": "graph",
+              "label": "Writing Lines",
+              "borderShow": true,
+              "borderColor": "#ffeb3b",
+              "borderWidth": 2,
+              "borderPattern": "solid",
+              "graphSize": 10,
+              "graphColor": "#ffeb3b",
+              "graphWidth": 0.75,
+              "graphPattern": "solid",
+              "graphFitMode": "snap",
+              "graphMajorEvery": 5,
+              "graphMajorWidth": 1.75,
+              "graphMajorColor": "#ffffff",
+              "graphCenterAxes": false,
+              "graphAxisColor": "#ffffff",
+              "graphAxisWidth": 2.75,
+              "graphAxisArrows": true,
+              "graphShowOrigin": true,
+              "graphShowQuadrants": false,
+              "graphNumSides": {
+                "left": false,
+                "right": false,
+                "top": false,
+                "bottom": false,
+                "centerX": false,
+                "centerY": false
+              },
+              "graphNumOrder": "asc",
+              "graphNumCustom": "",
+              "graphNumStart": 1,
+              "graphNumAlign": "lines",
+              "graphNumSize": 10,
+              "graphNumColor": "#ffeb3b",
+              "lineColorOverride": false,
+              "customLineColor": "#ffeb3b",
+              "spacingOverride": false,
+              "customLineSpacing": 18
+            },
+            {
+              "uid": "skd6g202",
+              "type": "lined",
+              "label": "",
+              "borderShow": false,
+              "borderColor": "#ffeb3b",
+              "borderWidth": 2,
+              "borderPattern": "solid",
+              "graphSize": 10,
+              "graphColor": "#ffeb3b",
+              "graphWidth": 0.75,
+              "graphPattern": "solid",
+              "graphFitMode": "snap",
+              "graphMajorEvery": 5,
+              "graphMajorWidth": 1.75,
+              "graphMajorColor": "#ffffff",
+              "graphCenterAxes": false,
+              "graphAxisColor": "#ffffff",
+              "graphAxisWidth": 2.75,
+              "graphAxisArrows": true,
+              "graphShowOrigin": true,
+              "graphShowQuadrants": false,
+              "graphNumSides": {
+                "left": false,
+                "right": false,
+                "top": false,
+                "bottom": false,
+                "centerX": false,
+                "centerY": false
+              },
+              "graphNumOrder": "asc",
+              "graphNumCustom": "",
+              "graphNumStart": 1,
+              "graphNumAlign": "lines",
+              "graphNumSize": 10,
+              "graphNumColor": "#ffeb3b",
+              "lineColorOverride": false,
+              "customLineColor": "#ffeb3b",
+              "spacingOverride": false,
+              "customLineSpacing": 18
+            },
+            {
+              "uid": "skup02wo",
+              "type": "lined",
+              "label": "",
+              "borderShow": false,
+              "borderColor": "#ffeb3b",
+              "borderWidth": 2,
+              "borderPattern": "solid",
+              "graphSize": 10,
+              "graphColor": "#ffeb3b",
+              "graphWidth": 0.75,
+              "graphPattern": "solid",
+              "graphFitMode": "snap",
+              "graphMajorEvery": 5,
+              "graphMajorWidth": 1.75,
+              "graphMajorColor": "#ffffff",
+              "graphCenterAxes": false,
+              "graphAxisColor": "#ffffff",
+              "graphAxisWidth": 2.75,
+              "graphAxisArrows": true,
+              "graphShowOrigin": true,
+              "graphShowQuadrants": false,
+              "graphNumSides": {
+                "left": false,
+                "right": false,
+                "top": false,
+                "bottom": false,
+                "centerX": false,
+                "centerY": false
+              },
+              "graphNumOrder": "asc",
+              "graphNumCustom": "",
+              "graphNumStart": 1,
+              "graphNumAlign": "lines",
+              "graphNumSize": 10,
+              "graphNumColor": "#ffeb3b",
+              "lineColorOverride": false,
+              "customLineColor": "#ffeb3b",
+              "spacingOverride": false,
+              "customLineSpacing": 18
+            }
+          ],
+          "lineSpacing": 18,
+          "lineGap": 2,
+          "lineWidth": 2,
+          "lineOpacity": 100,
+          "linePattern": "solid",
+          "showTopLine": true,
+          "lineEndMode": "snap",
+          "sublineMode": "half",
+          "sublineOverride": false,
+          "sublinePattern": "dotted",
+          "sublineWidth": 1.25,
+          "sublineOpacity": 65,
+          "sublineColor": "#e5e7eb",
+          "edgeToEdge": false,
+          "marginTop": 14,
+          "marginBottom": 14,
+          "marginLeft": 14,
+          "marginRight": 14,
+          "showLeftMargin": true,
+          "leftMarginOffset": 20,
+          "leftMarginWidth": 1.75,
+          "leftMarginPattern": "solid",
+          "leftMarginFieldOn": true,
+          "leftMarginTextSize": 10,
+          "leftMarginSubLines": 2,
+          "closeLeftEnds": true,
+          "closeRightEnds": true,
+          "fieldNameOn": true,
+          "fieldDateOn": true,
+          "fieldTitleOn": false,
+          "fieldPageNumOn": true,
+          "fieldNameLabel": "Name:",
+          "fieldDateLabel": "Date:",
+          "fieldTitleLabel": "Title:",
+          "pageNumPos": "bottom-right",
+          "fieldStyleOverride": false,
+          "fieldShape": "underline",
+          "fieldPattern": "solid",
+          "fieldColor": "#ffeb3b",
+          "fieldTextColor": "#ffeb3b",
+          "fieldWidth": 2,
+          "fieldFontSize": 14,
+          "bgColor": "#000000",
+          "mainLineColor": "#ffeb3b",
+          "leftMarginColor": "#00e5ff",
+          "endCapColor": "#ffeb3b",
+          "labelTextColor": "#ffeb3b"
+        }
+      }
+    }
+  },
+  "pages": [
+    {
+      "sheet": "sheet-1",
+      "description": "Name: Text 0 Date: Text 1 Top Left, drawing notes: Text 2 Top Right, graph notes: Text 3 Bottom Left, margin note, line 1, part 1 of 2: Text 4 Bottom Left, margin note, line 1, part 2 of 2: Text 5 5 squares colored green: 1 in column 1, 1 in column 2, 1 in column 3, 1 in column 4, 1 in column 5. Drawn: 1 pen stroke, 1 highlight, 1 line, 1 arrow, 1 rectangle, 1 circle, 1 point. Label: Label é Note: A note",
+      "content": [
+        {
+          "type": "fill",
+          "in": "sip8i7f3",
+          "color": "#15803d",
+          "cells": [0, 7, 1, 7, 2, 7, 3, 7, 4, 7]
+        },
+        {
+          "type": "text",
+          "in": "name",
+          "text": "Text 0"
+        },
+        {
+          "type": "text",
+          "in": "date",
+          "text": "Text 1"
+        },
+        {
+          "type": "text",
+          "in": "suc1vrld",
+          "text": "Text 2"
+        },
+        {
+          "type": "text",
+          "in": "sip8i7f3",
+          "text": "Text 3"
+        },
+        {
+          "type": "text",
+          "in": "skd6g202",
+          "place": "margin",
+          "row": 1,
+          "part": 1,
+          "text": "Text 4"
+        },
+        {
+          "type": "text",
+          "in": "skd6g202",
+          "place": "margin",
+          "row": 1,
+          "part": 2,
+          "text": "Text 5"
+        },
+        {
+          "type": "ink",
+          "tool": "pen",
+          "pen": {
+            "color": "#1d4ed8",
+            "width": 1.08
+          },
+          "points": [43.18, 132.181, 51.276, 133.578, 59.373, 134.975, 67.469, 136.372, 75.565, 137.769, 83.661, 139.166, 91.757, 140.563, 99.854, 141.96, 107.95, 143.357]
+        },
+        {
+          "type": "ink",
+          "layer": "under",
+          "tool": "highlighter",
+          "pen": {
+            "color": "#fde047",
+            "width": 5.398
+          },
+          "points": [43.18, 160.121, 53.975, 160.121, 64.77, 160.121, 75.565, 160.121, 86.36, 160.121, 97.155, 160.121, 107.95, 160.121, 118.745, 160.121, 129.54, 160.121]
+        },
+        {
+          "type": "line",
+          "from": [43.18, 183.781],
+          "to": [107.95, 197.751],
+          "pen": {
+            "color": "#dc2626",
+            "width": 1.08
+          }
+        },
+        {
+          "type": "arrow",
+          "from": [129.54, 141.871],
+          "to": [172.72, 158.635],
+          "pen": {
+            "color": "#15803d",
+            "width": 1.08
+          },
+          "head": 4.318
+        },
+        {
+          "type": "rect",
+          "from": [129.54, 169.811],
+          "to": [172.72, 183.781],
+          "pen": {
+            "color": "#7e22ce",
+            "width": 1.08
+          }
+        },
+        {
+          "type": "ellipse",
+          "from": [64.77, 197.751],
+          "to": [107.95, 214.515],
+          "pen": {
+            "color": "#f97316",
+            "width": 1.08
+          }
+        },
+        {
+          "type": "dot",
+          "at": [86.36, 127.901],
+          "radius": 2.267,
+          "color": "#000000"
+        },
+        {
+          "type": "label",
+          "at": [146.812, 145.288],
+          "width": 51.816,
+          "text": "Label é",
+          "size": 4.939,
+          "color": "#000000",
+          "padding": [1.5, 1.2],
+          "lineHeight": 1.25
+        },
+        {
+          "type": "note",
+          "at": [86.36, 145.288],
+          "width": 51.816,
+          "text": "A note",
+          "size": 3.881,
+          "color": "#111827",
+          "padding": [1.5, 1.2],
+          "lineHeight": 1.25,
+          "background": "#fffbeb",
+          "pen": {
+            "color": "#b45309",
+            "width": 0.529
+          }
+        }
+      ]
+    }
+  ]
+}
