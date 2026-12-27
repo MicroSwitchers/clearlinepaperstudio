@@ -1,12 +1,14 @@
 # ClearLine Paper Studio
 
-For designing and printing adapted paper, and for making adapted fillable PDF and ODF documents. Designed for visual and motor access, for all ages and abilities.
+ClearLine Paper Studio helps educators design their own adapted paper and fillable documents for each learner. It supports visual and motor access for people of all ages, with particular attention to young learners with low vision.
+
+**The built-in papers are examples only.** They show what you can make with the design tools. You can use one as it is, adapt a copy or start from scratch. You never need to find a matching example to create the paper you need.
 
 - **Design:** lined, graph and drawing paper with precise control of spacing, thickness, contrast, color, font and layout
 - **Print:** actual size, with exact measurements
 - **Fillable documents:** PDF and ODF files with typing fields that match the lines
 - **Print Studio:** view an OAPF file or saved paper as it is, and choose its pages, size, line thickness and color for printing, with 1, 2 or 4 pages on a sheet
-- 23 examples to use as they are or adapt, including shopping and to-do lists, phone messages, medicines, appointments, bills, lined paper and pages for school and work
+- **Examples:** see how to use a dashed guide for letter height, a separate box for each answer or two lined columns for spelling practice
 - Works offline, can be installed as an app, and keeps everything on your own device
 - You can also type, write and draw on the paper in the app, in Write Studio
 

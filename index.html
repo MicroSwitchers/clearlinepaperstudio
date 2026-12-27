@@ -316,8 +316,8 @@ textarea.paper-type-input.read-only-print {
   stroke-linejoin: round;
 }
 .tab-btn .ui-icon {
-  width: 19px;
-  height: 19px;
+  width: 1.7em;
+  height: 1.7em;
   margin-bottom: 2px;
 }
 
@@ -715,9 +715,10 @@ body.mode-write-studio .workspace {
 body.mode-write-studio .controls-panel {
   display: none;
 }
-body.mode-write-studio .preview-viewport {
-  max-height: calc(100vh - 210px);
-  min-height: 620px;
+body:not(.stacked) .preview-viewport {
+  min-height: 300px;
+  height: var(--paper-room, calc(100vh - 210px));
+  max-height: var(--paper-room, calc(100vh - 210px));
 }
 
 /* Top-level Notation Layer (sits above lines, ink, and shapes) */
@@ -1033,7 +1034,7 @@ legend {
   padding: 20px;
   background: var(--viewport-bg, #f3efe8);
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
   overflow: auto;
   min-height: 520px;
@@ -1041,6 +1042,8 @@ legend {
 }
 .paper-frame {
   position: relative;
+  /* Center a page that fits. Keep the left edge scrollable at larger zooms. */
+  margin-inline: auto;
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.08),
     0 12px 32px rgba(0, 0, 0, 0.22),
@@ -1500,6 +1503,9 @@ body.theme-yellow-black .swatch-btn.is-active {
   body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
   .skip-links, .app-header, .update-bar, .jump-btn, .splash-screen, .workspace, .modal-backdrop, .toast, .paper-overlay, .drag-ghost, .custom-caret, .cursor-ping-ring, .cursor-toolbar-row, .notation-handle { display: none !important; }
   .print-pages-container { display: block !important; }
+  body.mode-home .home-view, body.mode-home .print-pages-container,
+  body:has(.splash-screen:not([hidden])) .print-pages-container { display: none !important; }
+  body.mode-home::before { content: "Choose View and print on a paper before printing."; color: black; display: block; padding: 15mm; }
   .print-page-sheet {
     overflow: hidden;
     break-inside: avoid;
@@ -1564,8 +1570,12 @@ input:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .update-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 8px 14px; background: var(--ui-accent); color: var(--ui-accent-text); font-weight: 700; }
 .jump-btn { display: none; }
-body.stacked:not(.mode-write-studio) .jump-btn { display: inline-flex; position: fixed; right: 12px; bottom: 12px; z-index: 3000; box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
-body.stacked { padding-bottom: 64px; }
+body.stacked .jump-btn { display: flex; margin: 8px auto; max-width: 100%; }
+body:has(.splash-screen:not([hidden])) .jump-btn { display: none; }
+body.stacked.mode-write-studio .preview-viewport { min-height: 48vh; max-height: 76vh; }
+body.mode-write-studio .paper-type-input:focus { overflow: auto !important; }
+#writing-fit { padding: 10px; border: 3px solid var(--ui-accent); background: var(--ui-surface); }
+#writing-fit button { margin-top: 6px; }
 .toast { bottom: 76px; }
 
 .modal-box h3 { margin: 16px 0 4px; font-size: 1rem; }
@@ -1611,7 +1621,18 @@ body.tiny .border-compare-card { grid-template-columns: minmax(0, 1fr); }
 .home-view { display: none; }
 body.mode-home .home-view { display: block; max-width: 1280px; margin: 0 auto; padding: 18px 16px 60px; }
 body.mode-home .workspace, body.mode-home .jump-btn, body.mode-home #btn-open-print, body.mode-home .export-wrap { display: none !important; }
-.home-view h2 { margin: 0 0 14px; font-size: 1.5rem; }
+.home-view h2 { margin: 0; font-size: 1.5rem; }
+.home-start, .home-start nav, #paper-categories { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.home-start { justify-content: space-between; margin-bottom: 14px; }
+.home-start a, .print-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--ui-accent); font-weight: 700; text-underline-offset: 4px; }
+.print-links { display: none; }
+body.stacked .print-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.print-links a { background: var(--ui-surface); border: 2px solid var(--ui-control-border); border-radius: 8px; }
+.print-links a:focus-visible, .home-start a:focus-visible { outline: 3px solid var(--ui-accent); outline-offset: 2px; }
+#paper-categories { margin: 12px 0 16px; }
+#paper-categories button { flex: 1 1 auto; min-height: 44px; height: auto; font-size: 1rem; }
+#paper-categories button[aria-pressed="true"] { color: var(--ui-accent-text); background: var(--ui-accent); border-color: var(--ui-accent); text-decoration: underline 2px; text-underline-offset: 4px; }
+#papers-heading, #templates-heading { scroll-margin-top: 1.5rem; }
 .home-view h3 { margin: 0; font-size: 1.2rem; }
 .home-view h4 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
 .home-view p { margin: 0; }
@@ -1622,7 +1643,10 @@ body.mode-home .workspace, body.mode-home .jump-btn, body.mode-home #btn-open-pr
 .home-bar input, .home-bar select { min-width: 0; max-width: 100%; }
 .paper-cards { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 14px; }
 .paper-card { display: flex; flex-direction: column; gap: 8px; border: 2px solid var(--ui-border); border-radius: 10px; padding: 12px; background: var(--ui-surface-2); min-width: 0; }
-.paper-card > p { font-size: 0.88rem; color: var(--ui-text-muted); }
+.paper-card > p { font-size: 0.95rem; color: var(--ui-text-muted); }
+.paper-card > .card-actions { margin-top: auto; }
+.paper-card > .card-actions button { flex: 1 1 42%; min-height: 44px; font-size: 0.93rem; }
+.paper-card > .card-actions button:first-child, .paper-card > .card-actions button:nth-child(2) { flex-basis: 100%; }
 .paper-thumb { display: block; width: 100%; height: 150px; forced-color-adjust: none; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .card-actions button { height: auto; min-height: 36px; }
@@ -1688,12 +1712,14 @@ body.mode-home .workspace, body.mode-home .jump-btn, body.mode-home #btn-open-pr
 #about-modal details { margin: 0 0 12px; }
 #about-modal summary { cursor: pointer; font-weight: 700; min-height: 28px; }
 .studio-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 16px; margin-bottom: 18px; }
-.studio-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; align-content: start; align-items: center; background: var(--ui-surface); border: 3px solid var(--ui-accent); border-radius: 12px; padding: 18px; }
+.studio-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; align-content: start; align-items: center; background: var(--ui-surface); border: 2px solid var(--ui-border); border-radius: 12px; padding: 16px; }
 .studio-card .ui-icon { width: 40px; height: 40px; color: var(--ui-accent); }
 .studio-card h3 { font-size: 1.35rem; }
 .studio-card p, .studio-card button { grid-column: 1 / -1; }
 .studio-card button { min-height: 50px; height: auto; font-size: 1.05rem; padding: 8px 16px; }
-.app-view-switch button .ui-icon { width: 16px; height: 16px; vertical-align: -3px; margin-right: 3px; }
+.app-view-switch button .ui-icon, .rb-tab .ui-icon { width: 1.3em; height: 1.3em; vertical-align: -0.28em; margin-right: 4px; }
+.write-toolbar .ui-icon { width: 1.45em; height: 1.45em; }
+.rb-tabs { flex-wrap: wrap; }
 .field-row > button.full-width + button.full-width { margin-top: 8px; }
 .grid-2 { column-gap: 18px; }
 @media (max-width: 480px) { .app-view-switch button .ui-icon { display: none; } }
@@ -1777,10 +1803,6 @@ body.narrow .rb-group { margin-right: 8px; padding: 0; }
 /* ========== WELCOME SCREEN ========== */
 .splash-screen { padding: 0; align-items: stretch;
   --sp-field: #1e3a8a; --sp-on: #ffffff; --sp-sheet: #fff176; --sp-ink: #000000; --sp-margin: #c00000; --sp-plain: #fbfcfe; --sp-thin: #b9cbe0; --sp-edge: transparent; }
-body.theme-hc-dark .splash-screen { --sp-field: #0b1a30; --sp-sheet: #2b2e33; --sp-ink: #ffffff; --sp-margin: #ff8a80; --sp-plain: #8b939d; --sp-thin: #727b87; --sp-edge: #d4d7dc; }
-body.theme-yellow-black .splash-screen { --sp-field: #000000; --sp-on: #ffff00; --sp-sheet: #000000; --sp-ink: #ffff00; --sp-margin: #00ffff; --sp-plain: #2e2e2e; --sp-thin: #5c5c40; --sp-edge: #ffff00; }
-body.theme-grey .splash-screen { --sp-field: #33475e; --sp-sheet: #eee6b8; --sp-plain: #d3d7dc; --sp-thin: #a9b4c0; }
-body.theme-hc-light .splash-screen { --sp-field: #000066; --sp-edge: #000000; }
 .splash-card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); width: 100%; max-width: none; min-height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; text-align: left; }
 .splash-words { align-self: center; justify-self: end; width: 100%; max-width: 38rem; padding: 28px 44px; }
 .splash-brand { display: flex; align-items: center; gap: 12px; }
@@ -1832,10 +1854,8 @@ body.tiny .rb-items select { width: 100%; min-width: 0; }
 body.tiny #tool-colors .rb-items { display: flex; }
 .splash-card .splash-also { margin: 0 0 16px; font-size: 1rem; color: var(--ui-text); }
 /* Splash, second design: a full-height spread of papers beside a calm column of text */
-.splash-screen { --sp-white: #ffffff; --sp-buff: #f7e3bd; --sp-axis: #1d4ed8; }
-body.theme-hc-dark .splash-screen { --sp-white: #1b1d20; --sp-buff: #38332a; --sp-axis: #7cc4ff; }
-body.theme-yellow-black .splash-screen { --sp-white: #000000; --sp-buff: #000000; --sp-axis: #00ffff; }
-body.theme-grey .splash-screen { --sp-white: #e4e6e9; --sp-buff: #e2d6bd; --sp-axis: #2c5282; }
+/* Keep the cover illustration in its original colors across interface themes. */
+.splash-art { --sp-white: #ffffff; --sp-buff: #f7e3bd; --sp-axis: #1d4ed8; }
 .sp-white { fill: var(--sp-white); stroke: var(--sp-edge); stroke-width: 3; }
 .sp-buff { fill: var(--sp-buff); stroke: var(--sp-edge); stroke-width: 3; }
 .sp-grid { stroke: var(--sp-ink); stroke-width: 1.8; opacity: 0.75; } .sp-axis { stroke: var(--sp-axis); stroke-width: 7; }
@@ -1877,22 +1897,24 @@ body.tiny .splash-card .splash-format { flex-wrap: wrap; }
 }
 
 /* ---------- 2.12: settings with pictures ---------- */
-.vchoice-btn .pic { width: auto; height: 30px; max-width: 100%; }
-.vchoice-btn { padding: 8px 4px; justify-content: flex-start; gap: 6px; font-size: 0.82rem; line-height: 1.2; }
+.vchoice-btn .pic { width: auto; height: 2.5rem; max-width: 100%; }
+.vchoice-btn { padding: 9px 4px; justify-content: flex-start; gap: 6px; font-size: 0.9rem; line-height: 1.25; }
 .vchoice-btn > span { margin: auto 0; }
+.vchoice-btn.is-active > span, .pic-check:has(input:checked) > span { text-decoration: underline 2px; text-underline-offset: 0.18em; }
 .vchoice-btn.is-active { box-shadow: inset 0 0 0 2px var(--ui-accent); }
 .visual-choice-row.cols-5 { grid-template-columns: repeat(5, 1fr); }
 .visual-choice-row .vchoice-btn, .line-swatches .vchoice-btn { min-width: 0; overflow-wrap: break-word; }
 .range-pics { flex: 1 1 9rem; min-width: 0; display: flex; align-items: center; gap: 8px; }
 .range-pics input[type="range"] { flex: 1 1 4rem; width: auto; min-width: 0; }
-.range-pics .pic { flex: none; width: 20px; height: auto; color: var(--ui-text); }
+.range-pics .pic { flex: none; width: 1.55rem; height: auto; color: var(--ui-text); }
 .has-exact { width: 100%; }
 .pic-checks { display: grid; gap: 6px; }
 .pic-checks.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pic-checks.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pic-check { display: grid; grid-template-columns: auto 1fr; justify-items: center; align-items: center; gap: 4px 6px; padding: 8px; border: 2px solid var(--ui-control-border); border-radius: 7px; background: var(--ui-surface); font-size: 0.82rem; font-weight: 700; line-height: 1.2; }
 .pic-check input { grid-row: 1; align-self: start; margin: 0; }
-.pic-check .pic { height: 32px; width: auto; max-width: 100%; }
+.pic-check .pic { height: 2.6rem; width: auto; max-width: 100%; }
+.pic-check { font-size: 0.9rem; min-width: 0; grid-template-columns: auto minmax(0, 1fr); overflow-wrap: anywhere; }
 .pic-check > span { grid-column: 1 / -1; text-align: center; }
 .pic-check:hover { border-color: var(--ui-accent); background: var(--ui-surface-2); }
 .pic-check:has(input:checked) { border-color: var(--ui-accent); box-shadow: inset 0 0 0 2px var(--ui-accent); background: var(--ui-surface-2); }
@@ -1911,7 +1933,7 @@ body.tiny .splash-card .splash-format { flex-wrap: wrap; }
 .paper-swatches, .line-swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .paper-swatches .swatch-btn.swatch-wide { width: auto; height: auto; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 7px 4px; line-height: 1.15; }
 .paper-swatches svg { width: 100%; max-width: 64px; height: 24px; }
-.line-swatches svg { width: 100%; height: 26px; background: var(--paper, #fff); border: 1.5px solid var(--ui-control-border); border-radius: 4px; forced-color-adjust: none; }
+.line-swatches svg { width: 100%; height: 26px; border: 1.5px solid var(--ui-control-border); border-radius: 4px; forced-color-adjust: none; }
 .field-label .pic { width: 24px; height: 14px; vertical-align: -2px; margin-right: 6px; }
 #split-options, #zone-board + p { margin-top: 12px; }
 .controls-panel .explainer-diagram { background: none; border: 0; padding: 0; color: var(--ui-text); }
@@ -1923,7 +1945,18 @@ body.tiny .visual-choice-row.cols-5, body.tiny .paper-swatches, body.tiny .line-
 .color-row { display: flex; align-items: center; gap: 12px; }
 .color-row .field-label { flex: 1; margin: 0; align-items: center; min-width: 0; }
 .color-row input[type="color"] { flex: none; }
-.vchoice-btn svg:not(.pic) { width: 34px; height: 28px; }
+.vchoice-btn svg:not(.pic) { width: 2.6rem; height: 2.3rem; max-width: 100%; }
+.vchoice-btn[data-fshape] svg, .line-swatches .vchoice-btn svg { width: 5rem; }
+.line-swatches .vchoice-btn svg { height: 2rem; background: white; }
+.line-swatches .light-ink svg { background: #101827; }
+.visual-choice-row.cols-5 { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(18%, 4.9rem)), 1fr)); }
+.print-example { width: 3.5rem; height: 2.25rem; flex: none; }
+#example-modal .modal-box { max-width: 960px; display: flex; flex-direction: column; padding: 12px; }
+#example-modal .modal-header { flex-wrap: wrap; gap: 8px; }
+#example-title { flex: 1 1 14rem; overflow-wrap: anywhere; }
+@media (max-width: 540px) { #example-title { flex-basis: 100%; } }
+#example-view { overflow: auto; background: var(--ui-surface-2); padding: 10px; min-height: 100px; }
+#example-view svg.paper-thumb { display: block; margin: auto; height: auto; max-width: none; box-shadow: 0 0 0 2px var(--ui-border-strong); }
 #zone-graph-options { margin-bottom: 12px; }
 /* ---------- Print Studio ---------- */
 .print-studio { display: none; }
@@ -1966,7 +1999,48 @@ body.mode-print .skip-links a:not(.skip-print), body:not(.mode-print) .skip-link
 body.narrow .visual-choice-row.cols-5 { grid-template-columns: repeat(auto-fit, minmax(5.2em, 1fr)); }
 .studio-card { grid-template-rows: auto 1fr auto; align-content: stretch; }
 .studio-card p { align-self: start; }
-#home-templates .paper-thumb { height: 220px; }
+#home-templates .paper-thumb { height: 200px; }
+#home-templates .paper-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, 22%)), 1fr)); }
+.paper-tap { padding: 10px; background: var(--ui-surface); border: 1px solid var(--ui-border); }
+.paper-tap svg { filter: drop-shadow(0 1px 2px #0005); }
+#example-actions { padding-top: 10px; justify-content: center; }
+#example-actions button { min-height: 44px; }
+body:not(.stacked) .visual-choice-row.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+body.stacked .ps-actions { position: static; }
+body.stacked:not(.narrow) #paper-categories { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+body.stacked:not(.narrow) .studio-cards { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+body.stacked:not(.narrow) .studio-card { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto 1fr auto; gap: 8px; padding: 12px; }
+body.stacked:not(.narrow) .studio-card h3 { font-size: 1.15rem; }
+body.stacked:not(.narrow) .studio-card button { padding: 8px; font-size: 1rem; }
+body.narrow .studio-cards { gap: 8px; }
+body.narrow .studio-card { padding: 10px; gap: 6px 10px; }
+body.narrow .studio-card .ui-icon { width: 1.6rem; height: 1.6rem; }
+body.narrow .studio-card h3 { font-size: 1.1rem; }
+body.narrow .studio-card p { display: none; }
+body.narrow .home-part { padding: 12px; }
+body.narrow .brand p { display: none; }
+body.narrow .app-header { padding: 8px 10px; gap: 8px; }
+body.narrow .header-controls { gap: 6px; }
+body.narrow .header-controls > button, body.narrow .header-menu-wrap > button { padding: 5px 8px; min-height: 44px; }
+body.narrow .rb-tab { padding: 6px 9px; }
+body.narrow .rb-tabs { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body.narrow:not(.mode-write-studio) .rb-tabs { display: none; }
+body.narrow .rb-tabs .rb-tab { display: flex; flex-direction: column; padding: 6px 1px; gap: 4px; }
+body.tiny .rb-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.narrow .rb-tabs .ui-icon { margin: 0; }
+.mobile-writing { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#typing-options { display: none; }
+body.stacked #write-toolbar[aria-labelledby="rtab-type"] #typing-options { display: flex; margin: 8px 0; min-height: 44px; }
+body.stacked .mobile-writing .jump-btn { margin: 8px 0; }
+body.stacked #write-toolbar[aria-labelledby="rtab-type"]:has(#typing-options[aria-expanded="false"]) .rb-row { display: none; }
+body.stacked:not(.tiny) #write-toolbar[aria-labelledby="rtab-type"]:has(#typing-options[aria-expanded="false"]) [data-to-paper] { display: none; }
+body.narrow .ps-choose { display: grid; width: 100%; grid-template-columns: minmax(0,1fr); }
+body.narrow .ps-choose select { width: 100%; }
+body.stacked .ps-actions { scroll-margin-top: 12px; }
+body.narrow #paper-categories { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+body.tiny #paper-categories { grid-template-columns: minmax(0,1fr); }
+body.narrow #paper-categories button { padding: 6px; overflow-wrap: anywhere; }
+body.tiny .continue-card { grid-template-columns: minmax(0,1fr); }
 /* Welcome screen in a medium window: same layout as the wide one, a little more compact */
 body.splash-side .splash-card { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto; }
 body.splash-side .splash-art { order: 0; height: 100vh; min-height: 0; position: sticky; top: 0; }
@@ -2035,7 +2109,7 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
 <header class="app-header">
   <!-- Top left comes first when scanning a screen: places to go, then settings, then the name of the app -->
   <div class="app-view-switch" role="group" aria-label="App Workspace">
-    <button type="button" id="btn-app-home" class="is-active" aria-pressed="true">Home</button>
+    <button type="button" id="btn-app-home" class="is-active" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11L12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>Home</button>
     <button type="button" id="btn-app-design" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg> Design Studio</button>
     <button type="button" id="btn-app-print" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print Studio</button>
     <button type="button" id="btn-app-write" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Write Studio</button>
@@ -2044,14 +2118,14 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
   <div class="header-controls">
 
     <button type="button" class="btn-sm" id="btn-open-defaults">
-      <svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       <span>Settings</span>
     </button>
     <button type="button" class="btn-sm" id="btn-about">About</button>
 
     <div class="header-menu-wrap export-wrap">
       <button type="button" class="btn-sm" id="btn-toggle-export-menu" aria-expanded="false" aria-controls="export-popover">
-        <svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>File ▾</span>
       </button>
       <div class="header-popover" id="export-popover" hidden role="group" aria-label="File">
@@ -2081,7 +2155,7 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
     </div>
 
     <button type="button" class="btn-primary btn-sm" id="btn-open-print">
-      <svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
       <span>Print</span>
     </button>
   </div>
@@ -2099,25 +2173,31 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
 
 <!-- HOME: START SCREEN AND LIBRARY -->
 <main class="home-view" id="home-view" aria-labelledby="home-heading">
-  <h2 id="home-heading" tabindex="-1">What would you like to do?</h2>
+  <div class="home-start">
+    <h2 id="home-heading" tabindex="-1">What would you like to do?</h2>
+    <nav aria-label="On this page">
+      <a href="#templates-heading">Examples</a>
+      <a href="#papers-heading">My papers</a>
+    </nav>
+  </div>
 
   <div class="studio-cards">
     <section class="studio-card" aria-labelledby="studio-design-heading">
       <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg>
       <h3 id="studio-design-heading">Design Studio</h3>
-      <p>The paper editor. Set lines, spacing, sections, colors and font, then print or export a fillable PDF or ODF.</p>
-      <button type="button" class="btn-primary" id="btn-home-design">Design a new paper</button>
+      <p>Choose the lines, spacing and colors for your paper.</p>
+      <button type="button" class="btn-primary" id="btn-home-design">Design a new page</button>
     </section>
     <section class="studio-card" aria-labelledby="studio-print-heading">
       <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
       <h3 id="studio-print-heading">Print Studio</h3>
-      <p>The viewer. Open an OAPF file or a saved paper as it is, and choose how it prints.</p>
-      <button type="button" class="btn-primary" id="btn-home-print">View and print a file</button>
+      <p>Choose a paper, check the size and print copies.</p>
+      <button type="button" class="btn-primary" id="btn-home-print">Choose paper to print</button>
     </section>
     <section class="studio-card" aria-labelledby="studio-write-heading">
       <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
       <h3 id="studio-write-heading">Write Studio</h3>
-      <p>The writing space. Type on the lines, or write and draw with a stylus, touch or mouse.</p>
+      <p>Type, write or draw with a finger, pen or mouse.</p>
       <button type="button" class="btn-primary" id="btn-home-write">Write on a new page</button>
     </section>
   </div>
@@ -2129,7 +2209,8 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
 
   <section class="home-part" aria-labelledby="templates-heading">
     <h3 id="templates-heading" tabindex="-1">Examples</h3>
-    <p class="home-help">View and print opens the example in Print Studio. Export downloads it as a PDF, fillable PDF, ODF or OAPF file. Change design and Write open a copy and leave the example unchanged.</p>
+    <p class="home-help">See what you can make in Design Studio. Select a picture to look closer, or adapt a copy for your own needs.</p>
+    <div id="paper-categories" role="group" aria-label="Filter examples by activity"></div>
     <div id="home-templates"></div>
     <div id="home-own-templates-part" hidden>
       <h3 id="own-templates-heading">My templates</h3>
@@ -2162,14 +2243,18 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
   <section class="ps-top" aria-labelledby="ps-heading">
     <div>
       <h2 id="ps-heading" tabindex="-1">Print Studio</h2>
-      <p class="ps-intro">View a finished paper and choose how it prints. The file itself is never changed.</p>
+      <p class="ps-intro">Check the paper and choose how to print it. Your original stays the same.</p>
     </div>
     <div class="ps-choose">
-      <button type="button" class="btn-primary" id="ps-open">Open an OAPF File…</button>
+      <button type="button" class="btn-primary" id="ps-open">Open a paper file…</button>
       <input type="file" id="ps-file" accept=".oapf,.oapa,.json,application/json" hidden>
-      <label for="ps-source">Showing</label>
+      <label for="ps-source">Paper to print</label>
       <select id="ps-source"></select>
     </div>
+    <nav class="print-links" aria-label="Print shortcuts">
+      <a href="#ps-options-heading">Print options</a>
+      <a href="#ps-output">Print or save</a>
+    </nav>
     <p id="ps-faults" class="context-note-box" role="status" hidden></p>
   </section>
 
@@ -2186,7 +2271,7 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
         <span id="ps-zoom" aria-live="polite">100%</span>
         <button type="button" class="btn-sm" id="ps-zoom-in" aria-label="Zoom in">+</button>
         <button type="button" class="btn-sm" id="ps-fit" aria-pressed="true">Whole page</button>
-        <button type="button" class="btn-sm" id="ps-width" aria-pressed="false">Page width</button>
+        <button type="button" class="btn-sm" id="ps-width" aria-pressed="false">Full width</button>
       </div>
       <label class="ps-screen">Colors on screen <select id="ps-screen"><option value="">As printed</option><option value="#ffffff,#000000">White on black</option><option value="#ffff00,#000000">Yellow on black</option><option value="#000000,#ffff66">Black on yellow</option></select></label>
     </div>
@@ -2256,16 +2341,16 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
     <details class="drawer">
       <summary><span class="drawer-title">More print options</span><span class="drawer-what">Order, page outlines and a printer size check</span></summary>
       <div class="drawer-body">
-        <label class="check-row"><input type="checkbox" id="ps-reverse"><span>Print the last page first</span></label>
-        <label class="check-row"><input type="checkbox" id="ps-collate" checked><span>Keep each copy together</span></label>
-        <label class="check-row"><input type="checkbox" id="ps-outline" checked><span>Outline each page when several share a sheet</span></label>
+        <label class="check-row"><input type="checkbox" id="ps-reverse"><svg aria-hidden="true" class="print-example" viewBox="0 0 56 36" fill="currentColor" font-size="16" font-weight="700" text-anchor="middle"><text x="28" y="24">3 2 1</text></svg><span>Print the last page first</span></label>
+        <label class="check-row"><input type="checkbox" id="ps-collate" checked><svg aria-hidden="true" class="print-example" viewBox="0 0 56 36" fill="currentColor" font-size="16" font-weight="700" text-anchor="middle"><text x="28" y="14">1 2 3</text><text x="28" y="31">1 2 3</text></svg><span>Keep each copy together</span></label>
+        <label class="check-row"><input type="checkbox" id="ps-outline" checked><svg aria-hidden="true" class="print-example" viewBox="0 0 56 36" fill="currentColor" font-size="16" font-weight="700" text-anchor="middle"><path d="M3 4h22v28H3zM31 4h22v28H31zM8 12h12M8 19h12M36 12h12M36 19h12" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Outline each page when several share a sheet</span></label>
         <p class="small-note" style="margin:10px 0 6px;"><strong>To print on both sides by hand:</strong> print the odd pages, turn the stack over, then print the even pages.</p>
         <button type="button" class="btn-sm full-width" id="ps-check">Print a Size Check Page</button>
         <p class="small-note" style="margin-top:6px;">A box to measure with a ruler, to see that your printer keeps the true size.</p>
       </div>
     </details>
 
-    <div class="ps-actions">
+    <div class="ps-actions" id="ps-output" tabindex="-1">
       <p id="ps-summary" role="status"></p>
       <button type="button" class="btn-primary" id="ps-print">Print…</button>
       <button type="button" id="ps-pdf">Save as PDF</button>
@@ -2278,6 +2363,7 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
   <!-- LEFT CONTROLS PANEL -->
   <section class="controls-panel" aria-labelledby="controls-heading">
     <h2 id="controls-heading" class="sr-only" tabindex="-1">Paper Configuration Controls</h2>
+    <button type="button" class="jump-btn" id="btn-jump">Go to paper</button>
 
     <div class="tab-list" role="tablist" aria-label="Configuration Sections">
       <button type="button" class="tab-btn" role="tab" id="tab-page" aria-controls="panel-page" aria-selected="true">
@@ -2330,11 +2416,11 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
           <span class="field-label" id="orient-label">Direction</span>
           <div class="grid-2" role="group" aria-labelledby="orient-label">
             <button type="button" id="orient-portrait" class="btn-active" aria-pressed="true">
-              <svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="1.5"/></svg>
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="1.5"/></svg>
               <span>Portrait</span>
             </button>
             <button type="button" id="orient-landscape" aria-pressed="false">
-              <svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/></svg>
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/></svg>
               <span>Landscape</span>
             </button>
           </div>
@@ -2826,15 +2912,15 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
             <select hidden id="field-shape"><option value="underline">Line</option><option value="box">Box</option><option value="none">Label</option></select>
             <div class="visual-choice-row cols-3" id="fshape-visual-picker" role="group" aria-label="Header field style examples">
                 <button type="button" class="vchoice-btn" data-fshape="underline">
-                  <svg viewBox="0 0 36 18" stroke="currentColor" fill="none" aria-hidden="true"><text x="2" y="12" font-size="7" font-weight="700" fill="currentColor" stroke="none">N:</text><line x1="11" y1="13" x2="34" y2="13" stroke-width="2"/></svg>
+                  <svg viewBox="0 0 36 18" stroke="currentColor" fill="none" aria-hidden="true"><text x="18" y="10" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">Name</text><path d="M2 15h32" stroke-width="2"/></svg>
                   <span>Line</span>
                 </button>
                 <button type="button" class="vchoice-btn" data-fshape="box">
-                  <svg viewBox="0 0 36 18" stroke="currentColor" fill="none" aria-hidden="true"><rect x="2" y="3" width="32" height="12" rx="1" stroke-width="1.8"/><text x="5" y="11.5" font-size="6.5" font-weight="700" fill="currentColor" stroke="none">Name:</text></svg>
+                  <svg viewBox="0 0 36 18" stroke="currentColor" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="16" rx="2" stroke-width="1.6"/><text x="18" y="12" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">Name</text></svg>
                   <span>Box</span>
                 </button>
                 <button type="button" class="vchoice-btn" data-fshape="none">
-                  <svg viewBox="0 0 36 18" stroke="currentColor" fill="none" aria-hidden="true"><text x="6" y="12" font-size="7" font-weight="700" fill="currentColor" stroke="none">Name:</text></svg>
+                  <svg viewBox="0 0 36 18" stroke="currentColor" fill="none" aria-hidden="true"><text x="18" y="12" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">Name</text></svg>
                   <span>Label</span>
                 </button>
               </div>
@@ -2928,46 +3014,50 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
     <h2 id="preview-heading" class="sr-only" tabindex="-1">Live Paper Preview</h2>
     <div class="ribbon" id="ribbon">
       <div class="rb-top">
-        <div class="rb-tabs" role="tablist" aria-label="Writing tools"><button type="button" class="rb-tab" role="tab" id="rtab-type" aria-controls="write-toolbar" aria-selected="false" tabindex="-1">Type</button><button type="button" class="rb-tab" role="tab" id="rtab-draw" aria-controls="write-toolbar" aria-selected="false" tabindex="-1">Draw</button><button type="button" class="rb-tab" role="tab" id="rtab-insert" aria-controls="write-toolbar" aria-selected="false" tabindex="-1">Insert</button><button type="button" class="rb-tab" role="tab" id="rtab-edit" aria-controls="write-toolbar" aria-selected="false" tabindex="-1">Edit</button></div>
+        <div class="rb-tabs" role="tablist" aria-label="Writing tools"><button type="button" class="rb-tab" role="tab" id="rtab-type" aria-controls="write-toolbar" aria-selected="false" tabindex="-1"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M12 4v16M8 20h8"/></svg>Type</button><button type="button" class="rb-tab" role="tab" id="rtab-draw" aria-controls="write-toolbar" aria-selected="false" tabindex="-1"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1-6L17 2l5 5L9 20zM14 5l5 5"/></svg>Draw</button><button type="button" class="rb-tab" role="tab" id="rtab-insert" aria-controls="write-toolbar" aria-selected="false" tabindex="-1"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM7 12h10M12 7v10"/></svg>Insert</button><button type="button" class="rb-tab" role="tab" id="rtab-edit" aria-controls="write-toolbar" aria-selected="false" tabindex="-1"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 11-8 1-4 7zM12 14l5 8"/></svg>Edit</button></div>
         <div class="toolbar-group preview-mode-group" role="group" aria-label="Show">
           <button type="button" class="btn-sm btn-active" id="btn-mode-touch" aria-pressed="true">
-          <svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
           <span>Edit sections</span>
         </button><button hidden type="button" class="btn-sm" id="btn-mode-write" aria-pressed="false">
-          <svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           <span>Write Preview</span>
         </button><button type="button" class="btn-sm" id="btn-mode-clean" aria-pressed="false">
-          <svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           <span>Paper only</span>
         </button>
         </div>
         <div class="rb-doc">
-          <label for="doc-name">Name</label><input type="text" id="doc-name" maxlength="120" autocomplete="off" aria-describedby="doc-status">
+          <label for="doc-name">Paper name</label><input type="text" id="doc-name" maxlength="120" autocomplete="off" aria-describedby="doc-status">
           <span id="doc-status"></span>
         </div>
         <div class="rb-undo paper-undo" role="group" aria-label="Undo paper changes"><button type="button" class="btn-sm" id="btn-undo" title="Undo (Ctrl+Z)" disabled>↶ Undo</button><button type="button" class="btn-sm" id="btn-redo" title="Redo (Ctrl+Y)" disabled>↷ Redo</button></div>
         <div class="rb-undo ink-undo" role="group" aria-label="Undo writing and drawing"><button type="button" class="btn-sm" id="btn-ink-undo" disabled title="Ctrl+Z">↶ Undo</button><button type="button" class="btn-sm" id="btn-ink-redo" disabled title="Ctrl+Y">↷ Redo</button></div>
       </div>
       <div class="write-toolbar" id="write-toolbar" hidden role="tabpanel" aria-labelledby="rtab-type">
-      <div class="rb-row">
+      <div class="mobile-writing">
+        <button type="button" class="jump-btn" data-to-paper>Go to paper</button>
+        <button type="button" id="typing-options" aria-expanded="false" aria-controls="writing-tools">Typing options</button>
+      </div>
+      <div class="rb-row" id="writing-tools">
       <div class="rb-group" data-tabs="type" role="group" aria-label="Tool">
-        <div class="rb-items"><button type="button" class="btn-sm btn-active" id="write-tool-type" aria-pressed="true"><svg class="ui-icon" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span>Type</span></button></div>
+        <div class="rb-items"><button type="button" class="btn-sm btn-active" id="write-tool-type" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span>Type</span></button></div>
         <div class="rb-name" aria-hidden="true">Tool</div>
       </div>
       <div class="rb-group" data-tabs="draw" role="group" aria-label="Drawing tools">
-        <div class="rb-items"><button type="button" class="btn-sm" id="write-tool-pen" aria-pressed="false"><svg class="ui-icon" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg><span>Pen</span></button><button type="button" class="btn-sm" id="write-tool-highlight" aria-pressed="false"><svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h9"/><path d="M8 16l9-12 4 3-9 12H8z"/></svg><span>Highlighter</span></button><button type="button" class="btn-sm" id="write-tool-eraser" aria-pressed="false"><svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8l9.9-9.9c.8-.8 2-.8 2.8 0l5.6 5.6c.8.8.8 2 0 2.8L13 20"/></svg><span>Eraser</span></button><button type="button" class="btn-sm" id="write-tool-fill" aria-pressed="false"><svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><rect x="3" y="12" width="9" height="9" fill="currentColor"/></svg><span>Color squares</span></button></div>
+        <div class="rb-items"><button type="button" class="btn-sm" id="write-tool-pen" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg><span>Pen</span></button><button type="button" class="btn-sm" id="write-tool-highlight" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h9"/><path d="M8 16l9-12 4 3-9 12H8z"/></svg><span>Highlighter</span></button><button type="button" class="btn-sm" id="write-tool-eraser" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8l9.9-9.9c.8-.8 2-.8 2.8 0l5.6 5.6c.8.8.8 2 0 2.8L13 20"/></svg><span>Eraser</span></button><button type="button" class="btn-sm" id="write-tool-fill" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><rect x="3" y="12" width="9" height="9" fill="currentColor"/></svg><span>Color squares</span></button></div>
         <div class="rb-name" aria-hidden="true">Drawing tools</div>
       </div>
       <div class="rb-group" data-tabs="insert" role="group" aria-label="Shapes">
-        <div class="rb-items"><button type="button" class="btn-sm" id="write-tool-point" aria-pressed="false"><svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/></svg><span>Point</span></button><button type="button" class="btn-sm" id="write-tool-line" aria-pressed="false"><svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="20" x2="20" y2="4"/></svg><span>Line</span></button><button type="button" class="btn-sm" id="write-tool-arrow" aria-pressed="false"><svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="20" x2="20" y2="4"/><polyline points="11 4 20 4 20 13"/></svg><span>Arrow</span></button><button type="button" class="btn-sm" id="write-tool-rect" aria-pressed="false"><svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1"/></svg><span>Rectangle</span></button><button type="button" class="btn-sm" id="write-tool-circle" aria-pressed="false"><svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><span>Circle</span></button></div>
+        <div class="rb-items"><button type="button" class="btn-sm" id="write-tool-point" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/></svg><span>Point</span></button><button type="button" class="btn-sm" id="write-tool-line" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="20" x2="20" y2="4"/></svg><span>Line</span></button><button type="button" class="btn-sm" id="write-tool-arrow" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="20" x2="20" y2="4"/><polyline points="11 4 20 4 20 13"/></svg><span>Arrow</span></button><button type="button" class="btn-sm" id="write-tool-rect" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1"/></svg><span>Rectangle</span></button><button type="button" class="btn-sm" id="write-tool-circle" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><span>Circle</span></button></div>
         <div class="rb-name" aria-hidden="true">Shapes</div>
       </div>
       <div class="rb-group" data-tabs="insert" role="group" aria-label="Words">
-        <div class="rb-items"><button type="button" class="btn-sm" id="write-tool-label" aria-pressed="false"><svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v8l9.5 9.5 8.5-8.5L11.5 4z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><span>Label</span></button><button type="button" class="btn-sm" id="write-tool-note" aria-pressed="false"><svg class="ui-icon" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Note</span></button></div>
+        <div class="rb-items"><button type="button" class="btn-sm" id="write-tool-label" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v8l9.5 9.5 8.5-8.5L11.5 4z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><span>Label</span></button><button type="button" class="btn-sm" id="write-tool-note" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Note</span></button></div>
         <div class="rb-name" aria-hidden="true">Words</div>
       </div>
       <div class="rb-group" data-tabs="edit" role="group" aria-label="Change a drawing">
-        <div class="rb-items"><button type="button" class="btn-sm" id="write-tool-select" aria-pressed="false"><svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg><span>Choose and move</span></button><button type="button" class="btn-sm" id="btn-ink-delete">Delete chosen</button><button type="button" class="btn-sm" id="btn-ink-clear">Clear all drawing</button></div>
+        <div class="rb-items"><button type="button" class="btn-sm" id="write-tool-select" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg><span>Choose and move</span></button><button type="button" class="btn-sm" id="btn-ink-delete">Delete chosen</button><button type="button" class="btn-sm" id="btn-ink-clear">Clear all drawing</button></div>
         <div class="rb-name" aria-hidden="true">Change a drawing</div>
       </div>
       <div class="rb-group" data-tabs="type insert" id="tool-font" role="group" aria-label="Font on the paper">
@@ -3012,6 +3102,11 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
       </div>
     </div>
 
+    <button type="button" class="jump-btn" id="back-to-tools">Go to settings</button>
+    <div id="writing-fit" hidden>
+      <div role="status" id="writing-fit-message"></div>
+      <button type="button" id="continue-writing">Continue on new pages</button>
+    </div>
     <div class="preview-viewport" id="preview-viewport" tabindex="0" role="group" aria-label="Paper. Scrolls when zoomed in.">
       <div class="paper-frame" id="paper-frame">
         <svg id="paper-svg" role="img" aria-label="Adapted lined paper live preview"></svg>
@@ -3052,7 +3147,6 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
     </details>
   </section>
 </main>
-<button type="button" class="btn-primary jump-btn" id="btn-jump">Go to paper</button>
 
 <!-- CUSTOM DEFAULTS SETTINGS MODAL -->
 <div class="modal-backdrop" id="defaults-modal" hidden role="dialog" aria-modal="true" aria-labelledby="defaults-modal-title">
@@ -3064,11 +3158,11 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
 
     <div class="modal-tab-bar" role="tablist" aria-label="Settings sections">
       <button type="button" class="modal-tab-btn is-active" id="mtab-app-settings" role="tab" aria-selected="true" aria-controls="mpanel-app-settings">
-        <svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
         <span>Display</span>
       </button>
       <button type="button" class="modal-tab-btn" id="mtab-paper-baseline" role="tab" aria-selected="false" aria-controls="mpanel-paper-baseline">
-        <svg class="ui-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
         <span>New Papers</span>
       </button>
       <button type="button" class="modal-tab-btn" id="mtab-saving" role="tab" aria-selected="false" aria-controls="mpanel-saving">
@@ -3078,7 +3172,7 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
     </div>
 
     <div class="modal-tab-panel" id="mpanel-app-settings" role="tabpanel" aria-labelledby="mtab-app-settings">
-      <p class="settings-intro">Appearance of the app. Changes apply immediately and do not affect your papers.</p>
+      <p class="settings-intro">Change how the app looks on your screen. Your paper stays the same.</p>
       <fieldset>
         <legend>Colors</legend>
         <div class="field-row"><label class="field-label" for="ui-theme">App Colors</label>
@@ -3135,7 +3229,7 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
 
     <!-- TAB 2: PAPER BASELINE (starting template for new papers & tab resets) -->
     <div class="modal-tab-panel" id="mpanel-paper-baseline" role="tabpanel" aria-labelledby="mtab-paper-baseline" hidden>
-      <p class="settings-intro">Defaults for new papers and for the Reset buttons. Existing papers are not affected.</p>
+      <p class="settings-intro">Choose how new papers start. Reset uses these settings too. Saved papers stay the same.</p>
 
       <fieldset>
         <legend>Paper</legend>
@@ -3263,6 +3357,7 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
       </fieldset>
       <fieldset>
         <legend>Profiles</legend>
+        <p class="small-note">Switching profiles saves the open paper and starts a blank one. Anyone using this app can switch profiles. Back Up Everything includes all profiles.</p>
         <div class="field-row">
           <label class="field-label" for="profile-select">Active Profile</label>
           <select id="profile-select" class="full-width"></select>
@@ -3305,7 +3400,7 @@ html:has(.splash-screen:not([hidden])) { overflow: hidden; }
     </div>
     <p>For designing and printing adapted paper, and for making adapted fillable PDF and ODF documents. Spacing, thickness, contrast, color and font can all be set to support visual and motor access, for all ages and abilities. You can also write on the paper in the app.</p>
     <h3>Version</h3>
-    <p id="pwa-status-text">Version 2.17.0</p>
+    <p id="pwa-status-text">Version 2.18.0</p>
     <button type="button" class="btn-sm" id="btn-install" hidden>Install as an App</button>
     <p id="install-help" hidden>To install it yourself: in Edge or Chrome, open the browser menu and look for "Install" (under Apps, or Cast, save and share). On iPhone or iPad, use Share, then Add to Home Screen.</p>
     <h3>Your work and privacy</h3>
@@ -3426,6 +3521,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     <label class="check-row" style="margin-top:14px;"><input type="checkbox" id="show-splash" checked><span>Show the welcome screen when the app opens</span></label>
   </div>
 </div>
+<div class="modal-backdrop" id="example-modal" hidden role="dialog" aria-modal="true" aria-labelledby="example-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="example-title"></h2>
+      <button type="button" id="example-less" aria-label="Zoom out">−</button>
+      <button type="button" id="example-fit">Fit page</button>
+      <button type="button" id="example-more" aria-label="Zoom in">+</button>
+      <button type="button" id="example-close">Close</button>
+    </div>
+    <div id="example-view" tabindex="0" role="region" aria-label="First page preview"></div>
+    <div id="example-actions" class="card-actions"></div>
+  </div>
+</div>
+
 <!-- PRINT DIALOG & OPTIONS MODAL -->
 <div class="modal-backdrop" id="print-modal" hidden role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
   <div class="modal-box">
@@ -3755,7 +3864,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
   }
 
-  const APP_VERSION = '2.17.0';
+  const APP_VERSION = '2.18.0';
   const STORAGE_KEY_DRAFT = 'clearline_draft_v1';
   const STORAGE_KEY_PREFS = 'clearline_prefs_v1';
   const STORAGE_KEY_PROFILES = 'clearline_profiles_v2';
@@ -4213,17 +4322,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
   const pic = (w, h, body, extra = '') => `<svg class="pic" viewBox="0 0 ${w} ${h}" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" ${extra}>${body}</svg>`;
   const ln = (x1, y1, x2, y2, extra = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${extra}/>`;
   const PAGE_BOX = '<rect x="7" y="1" width="22" height="28" rx="1.5" stroke-width="1.6"/>';
-  const patternPic = p => pic(48, 18, ln(3, 9, 45, 9, `stroke-width="3" ${{ solid: '', dashed: 'stroke-dasharray="7 4.6"', dotted: 'stroke-dasharray="0.1 6" stroke-linecap="round" stroke-width="3.6"', 'long-dash': 'stroke-dasharray="16 6"', 'dash-dot': 'stroke-dasharray="12 4 3 4"' }[p]}`));
+  const patternPic = p => pic(48, 18, ln(3, 9, 45, 9, `stroke-width="3.4" ${{ solid: '', dashed: 'stroke-dasharray="7 4.6"', dotted: 'stroke-dasharray="0.1 6" stroke-linecap="round"', 'long-dash': 'stroke-dasharray="16 6"', 'dash-dot': 'stroke-dasharray="12 4 3 4"' }[p]}`));
   const gridPic = (n, major) => pic(32, 32, Array.from({ length: n + 1 }, (_, i) => {
     const p = 2 + i * 28 / n, w = major && i % major === 0 ? 3.2 : n > 6 ? 0.7 : 1.1;
     return ln(p, 2, p, 30, `stroke-width="${w}"`) + ln(2, p, 30, p, `stroke-width="${w}"`);
   }).join(''));
-  const digits = (list) => list.map(([x, y, s]) => `<text x="${x}" y="${y}" font-size="9" font-weight="700" stroke="none" fill="currentColor" text-anchor="middle">${s}</text>`).join('');
+  const digits = (list) => list.map(([x, y, s]) => `<text x="${x}" y="${y}" font-size="10" font-weight="700" stroke="none" fill="currentColor" text-anchor="middle">${s}</text>`).join('');
   const box = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke-width="1.4"/>` + ln(x + w / 2, y, x + w / 2, y + h, 'stroke-width="1"') + ln(x, y + h / 2, x + w, y + h / 2, 'stroke-width="1"');
   const AXES = ln(18, 3, 18, 29, 'stroke-width="2.6"') + ln(5, 16, 31, 16, 'stroke-width="2.6"');
   const endsPic = (l, r) => pic(44, 24, ln(5, 5, 39, 5) + ln(5, 19, 39, 19) + (l ? ln(5, 4, 5, 20, 'stroke-width="3"') : '') + (r ? ln(39, 4, 39, 20, 'stroke-width="3"') : ''));
   const pageNumPic = (x, y) => pic(36, 30, PAGE_BOX + `<rect x="${x - 3}" y="${y - 2}" width="6" height="4" fill="currentColor" stroke="none"/>` + [11, 15, 19].map(v => ln(11, v, 25, v, 'stroke-width="1" opacity="0.6"')).join(''));
-  const fieldPic = (word, y = 7) => pic(48, 30, `<rect x="3" y="1" width="42" height="28" rx="1.5" stroke-width="1.6"/>` + word + [18, 23].map(v => ln(8, v, 40, v, 'stroke-width="1" opacity="0.6"')).join(''));
+  const fieldPic = word => pic(48, 30, `<rect x="3" y="1" width="42" height="28" rx="1.5" stroke-width="1.6"/>` + word + [18, 23].map(v => ln(8, v, 40, v, 'stroke-width="1" opacity="0.6"')).join(''));
   const smallText = (x, y, s, size = 7, anchor = 'start') => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" stroke="none" fill="currentColor" text-anchor="${anchor}">${s}</text>`;
 
   const PICS = {
@@ -4236,10 +4345,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     'num-bottom': pic(36, 32, box(4, 2, 28, 18) + digits([[8, 30, 1], [18, 30, 2], [28, 30, 3]])),
     'num-cx': pic(36, 32, AXES + digits([[10, 27, 1], [26, 27, 2]])),
     'num-cy': pic(36, 32, AXES + digits([[25, 12, 2], [25, 28, 1]])),
-    'lb-name': fieldPic(smallText(8, 10, 'Name') + ln(27, 11, 40, 11, 'stroke-width="1.4"')),
-    'lb-date': fieldPic(smallText(18, 10, 'Date') + ln(34, 11, 41, 11, 'stroke-width="1.4"')),
-    'lb-title': fieldPic(smallText(24, 11, 'Title', 9, 'middle')),
-    'lb-page': pic(48, 30, `<rect x="3" y="1" width="42" height="28" rx="1.5" stroke-width="1.6"/>` + [6, 11, 16].map(v => ln(8, v, 40, v, 'stroke-width="1" opacity="0.6"')).join('') + smallText(41, 26, 'Page 1', 7, 'end')),
+    'lb-name': fieldPic(smallText(6, 12, 'Name', 10) + ln(35, 12, 42, 12, 'stroke-width="1.4"')),
+    'lb-date': fieldPic(smallText(11, 12, 'Date', 10) + ln(34, 12, 42, 12, 'stroke-width="1.4"')),
+    'lb-title': fieldPic(smallText(24, 12, 'Title', 11, 'middle')),
+    'lb-page': pic(48, 30, `<rect x="3" y="1" width="42" height="28" rx="1.5" stroke-width="1.6"/>` + [6, 11, 16].map(v => ln(8, v, 40, v, 'stroke-width="1" opacity="0.6"')).join('') + smallText(41, 26, 'Page 1', 9, 'end')),
     'c-main': pic(24, 12, ln(1, 6, 23, 6, 'stroke-width="3.4"')),
     'c-guide': pic(24, 12, ln(1, 6, 23, 6, 'stroke-width="2.2" stroke-dasharray="3 3"')),
     'c-margin': pic(24, 14, ln(7, 0, 7, 14, 'stroke-width="3.4"') + ln(10, 4, 24, 4, 'stroke-width="1"') + ln(10, 10, 24, 10, 'stroke-width="1"')),
@@ -4297,6 +4406,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
   };
 
   function buildPicks() {
+    // Show every ink against a contrasting chip. The live page uses the chosen paper.
+    document.querySelectorAll('[data-linecolor]').forEach(b => {
+      b.classList.toggle('light-ink', !isDarkPaper(b.dataset.linecolor));
+    });
     [['data-sub', GUIDE_PICS], ['data-def-sub', GUIDE_PICS], ['data-fit', FIT_PICS], ['data-def-fit', FIT_PICS]].forEach(([attr, pics]) => {
       document.querySelectorAll(`[${attr}]`).forEach(b => { b.querySelector('svg').outerHTML = pics[b.getAttribute(attr)]; });
     });
@@ -4355,12 +4468,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     $('dr-axes').hidden = !z.graphCenterAxes;
     $('gnum-start-row').hidden = z.graphNumOrder === 'custom' || z.graphCenterAxes; // zero is in the center then
     $('pagenum-row').hidden = !state.fieldPageNumOn;
-    $('panel-colors').style.setProperty('--paper', state.bgColor);
   }
 
   // The lines as they are now, at true proportions, with the two distances marked
   function drawLinesDiagram() {
-    const S = $('lines-diagram'), k = 2.4, W = 214, H = 150, sub = getEffectiveSubline(), n = v => +v.toFixed(1);
+    const S = $('lines-diagram'), W = 214, H = 150,
+      k = Math.min(2.4, (H - 14) / (state.lineSpacing + state.lineGap)), sub = getEffectiveSubline(), n = v => +v.toFixed(1);
     const dash = (p, w) => { const d = getDashArray(p, w); return d.length ? `stroke-dasharray="${d.map(v => n(v / MM_TO_PT * k)).join(' ')}"${p === 'dotted' ? ' stroke-linecap="round"' : ''}` : ''; };
     const rule = (x1, y1, x2, y2, color, w, p, o = 1) => `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="${mixHex(color, state.bgColor, o)}" stroke-width="${n(w / MM_TO_PT * k)}" ${dash(p, w)}/>`;
     const sp = state.lineSpacing * k, gap = state.lineGap * k, top = 9, right = W - 14, o = state.lineOpacity / 100;
@@ -4495,6 +4608,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     return '#' + a.map((v, i) => Math.round(v * opacity + b[i] * (1 - opacity)).toString(16).padStart(2, '0')).join('');
   }
 
+  const MARGIN_GUIDE_OPACITY = 0.6;
   const SUBLINE_FRACTIONS = { none: [], half: [1 / 2], thirds: [1 / 3, 2 / 3], quarters: [1 / 4, 2 / 4, 3 / 4] };
 
   // Exact measurements inside one section, shared by drawing, typing boxes, dragging and descriptions
@@ -4597,7 +4711,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
           for (let r = 0; r < count; r++) {
             for (let i = 1; i < parts; i++) {
               const my = g.innerY + r * step + rowH * i / parts;
-              line(s, z.x, my, g.marginX, my, ink(state.leftMarginColor, 0.6), Math.max(0.5, state.leftMarginWidth * 0.5), 'dotted');
+              line(s, z.x, my, g.marginX, my, ink(state.leftMarginColor, MARGIN_GUIDE_OPACITY), Math.max(0.5, state.leftMarginWidth * 0.5), 'dotted');
             }
           }
           line(s, g.marginX, g.innerY, g.marginX, g.innerY + count * step - state.lineGap, ink(state.leftMarginColor), state.leftMarginWidth, state.leftMarginPattern);
@@ -4828,6 +4942,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
           const size = (guided ? (inner - gap * 2) / letterFont().tall : rowH * 0.62) * MM_TO_PT;
           boxes.push({
             id: `z${zi + 1}_line${r + 1}`, key: `${pageNum}_${c.uid}_line${r + 1}`, kind: 'row', zone: zi, x, w: z.x + z.w - x - 0.8, top: y + lineMm,
+            rowTop: y, rowBottom: y + step,
             base: y + rowH - lineMm - gap, size, color: state.labelTextColor,
             label: `${where}line ${r + 1} of ${count}`
           });
@@ -4849,6 +4964,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
 
   // The size to draw one line of words at: smaller only when they would run past the end of the line
   function fitSize(b, str) {
+    if (b.kind === 'row') return b.size;
     const w = textWidthMm(str, b.size), room = b.w - TEXT_PAD_MM * 2;
     return w > room + 0.05 ? b.size * room / w : b.size;
   }
@@ -4889,17 +5005,99 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       let cur = '';
       par.split(/(?<=\s)/).forEach(word => {
         if (cur && textWidthMm((cur + word).trimEnd(), size) > widthMm) { out.push(cur.trimEnd()); cur = ''; }
-        while (textWidthMm(word.trimEnd(), size) > widthMm && word.length > 1) {
-          let n = word.length - 1;
-          while (n > 1 && textWidthMm(word.slice(0, n), size) > widthMm) n--;
-          out.push(word.slice(0, n));
-          word = word.slice(n);
-        }
-        cur += word;
+        if (textWidthMm(word.trimEnd(), size) > widthMm) {
+          // Long pasted words can span many rows. Avoid repeatedly measuring the whole tail.
+          for (const ch of word) {
+            if (cur && textWidthMm((cur + ch).trimEnd(), size) > widthMm) {
+              out.push(cur);
+              cur = '';
+            }
+            cur += ch;
+          }
+        } else cur += word;
       });
       out.push(cur.trimEnd());
     });
     return out;
+  }
+
+  // Use the same widths and line heights for the editor, export check and printed page.
+  const lineCapacity = b => b.kind === 'row' ? 1 : Math.max(1, Math.floor(b.h * MM_TO_PT / (b.size * 1.2)));
+  function writingOverflow(pages) {
+    const written = new Set(Object.keys(pageTextData).map(k => parseInt(k, 10)));
+    if (!written.size) return null;
+    for (const page of pages || [...written].sort((a, b) => a - b)) {
+      if (!written.has(page) || page > state.pageCount) continue;
+      for (const b of getTypingBoxes(page)) {
+        const text = pageTextData[b.key];
+        if (!text || b.kind === 'single') continue;
+        const width = b.w - 2 * TEXT_PAD_MM;
+        const lines = wrapLines(text, width, b.size);
+        if (lines.length > lineCapacity(b) || lines.some(t => textWidthMm(t, b.size) > width + 0.05)) {
+          return { page, b, lines, message: `Some writing does not fit on page ${page} (${b.label}). Continue on new pages or make more room before printing.` };
+        }
+      }
+    }
+    return null;
+  }
+
+  function checkWritingFit() {
+    const issue = writingOverflow();
+    $('writing-fit').hidden = !issue;
+    const message = issue ? issue.message : '';
+    if ($('writing-fit-message').textContent !== message) $('writing-fit-message').textContent = message;
+  }
+
+  function continueWriting() {
+    const issue = writingOverflow();
+    if (!issue) return;
+    const { page, b, lines } = issue;
+    // Stage the whole move before changing anything. Never overwrite retained pages.
+    const changes = {};
+    let last = state.pageCount;
+    const take = box => {
+      changes[box.key] = lines.splice(0, lineCapacity(box)).join('\n');
+    };
+    take(b);
+    while (lines.length && last < 50) {
+      last++;
+      if (Object.keys(pageTextData).some(key => key.startsWith(last + '_')) ||
+          pageInkStrokes[last]?.length || pageNotations[last]?.length || Object.keys(pageFills[last] || {}).length) {
+        showToast(`Page ${last} already has saved work. Restore it by increasing Number of Pages first.`);
+        return;
+      }
+      const targets = getTypingBoxes(last).filter(t => b.kind === 'row' ? t.kind === 'row' && t.zone === b.zone : t.id === b.id);
+      if (!targets.length) break;
+      for (const target of targets) {
+        if (!lines.length) break;
+        take(target);
+      }
+    }
+    if (lines.length || last === state.pageCount) {
+      showToast('There is not enough room. Widen the section or use smaller writing.');
+      return;
+    }
+    commitWriting();
+    const previousCount = state.pageCount;
+    Object.assign(pageTextData, changes);
+    rememberTyped();
+    state.pageCount = last;
+    state.currentPage = page;
+    syncAllControls();
+    commitWriting();
+    writingHistory.list[writingHistory.at].continuation = { previousCount, last };
+    commitChange();
+    $('preview-viewport').focus();
+    showToast(`Writing continues through page ${last}. Use Next to see it.`);
+  }
+
+  function readyForOutput(options = {}) {
+    if (options.writing === false) return true;
+    settleWriting();
+    const issue = writingOverflow(options.pages);
+    if (!issue) return true;
+    alert(issue.message + ' Open Write Studio to adjust the writing. Your original text is kept.');
+    return false;
   }
 
   function addWritingGroups(pageNum, open, W, H, ink, inkOnly = false) {
@@ -4911,7 +5109,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       if (b.kind === 'row' || b.kind === 'single') {
         s.push({ t: 'text', text: val, x: b.x + TEXT_PAD_MM, y: b.base, size: fitSize(b, val), color: ink(b.color) });
       } else {
-        wrapLines(val, b.w - TEXT_PAD_MM * 2, b.size).slice(0, Math.max(1, Math.floor(b.h / (em * 1.2))))
+        wrapLines(val, b.w - TEXT_PAD_MM * 2, b.size).slice(0, lineCapacity(b))
           .forEach((t, i) => t && s.push({ t: 'text', text: t, x: b.x + TEXT_PAD_MM, y: b.top + em * (0.95 + i * 1.2), size: b.size, color: ink(b.color) }));
       }
     });
@@ -5137,7 +5335,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     const vp = $('preview-viewport');
     const cs = getComputedStyle(vp);
     const availW = Math.max(200, vp.clientWidth - parseFloat(cs.paddingLeft) * 2 - 4);
-    const availH = Math.max(300, (parseFloat(cs.maxHeight) || window.innerHeight * 0.7) - parseFloat(cs.paddingTop) * 2 - 4);
+    const availH = Math.max(180, (parseFloat(cs.maxHeight) || window.innerHeight * 0.7) - parseFloat(cs.paddingTop) * 2 - 4);
     const natW = dims.w * PX_PER_MM, natH = dims.h * PX_PER_MM;
     return state.zoom === 'width' ? availW / natW : Math.min(availW / natW, availH / natH);
   }
@@ -5145,10 +5343,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
 
   function updatePreview() {
     settleWriting();
+    checkWritingFit();
     const svg = $('paper-svg');
     const dims = getPageDimsMm();
     renderPageToSvg(state.currentPage, svg, { under: true });
 
+    // A wrapped toolbar needs more space, especially with enlarged interface text.
+    const room = window.innerHeight - document.querySelector('.app-header').offsetHeight -
+      $('ribbon').offsetHeight - $('status-bar').offsetHeight - $('writing-fit').offsetHeight - 36;
+    $('preview-viewport').style.setProperty('--paper-room', Math.max(300, room) + 'px');
     const scale = typeof state.zoom === 'number' ? state.zoom : fitScale(dims);
     $('zoom-label').textContent = `${Math.round(scale * 100)}%`;
     ['fit', 'width'].forEach(m => $(`zoom-${m}`).setAttribute('aria-pressed', String(state.zoom === m)));
@@ -5210,9 +5413,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
         const sub = getEffectiveSubline(c);
         add('Main lines', c.lineColorOverride ? c.customLineColor : state.mainLineColor, state.lineOpacity / 100);
         if (state.sublineMode !== 'none') add('Guide lines', sub.color, sub.opacity);
-        if (state.showLeftMargin) add('Margin line', state.leftMarginColor);
+        const geometry = zoneGeometry(z);
+        if (geometry.marginX !== null) {
+          add('Margin line', state.leftMarginColor);
+          if (state.leftMarginFieldOn && state.leftMarginSubLines > 1)
+            add('Margin note guides', state.leftMarginColor, MARGIN_GUIDE_OPACITY);
+        }
         if (state.closeLeftEnds || state.closeRightEnds) add('Line ends', state.endCapColor);
-        if (!zoneGeometry(z).rows.count) notes.push(`${z.slotName} is too small for ${fmtLen(zoneSpacing(c))} rows, so it has no lines.`);
+        if (!geometry.rows.count) notes.push(`${z.slotName} is too small for ${fmtLen(zoneSpacing(c))} rows, so it has no lines.`);
       } else if (c.type === 'graph') {
         add('Grid', c.graphColor);
         if (c.graphMajorEvery) add('Heavy grid lines', c.graphMajorColor);
@@ -5221,12 +5429,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       }
       if (c.borderShow && c.type !== 'blank') add('Border', c.borderColor);
     });
-    const low = [...new Map(seen.filter(s => s[1] < 3).map(s => [s[0], s])).values()];
+    const low = new Map();
+    for (const [name, ratio] of seen) {
+      if (ratio < (low.get(name) ?? 3)) low.set(name, ratio);
+    }
     const worst = seen.reduce((a, b) => (b[1] < a[1] ? b : a), ['', 21]);
-    $('summary-contrast').textContent = !seen.length ? '' : low.length
-      ? `⚠ Hard to see: ${low.map(([n, r]) => `${n.toLowerCase()} ${r.toFixed(1)}:1`).join(', ')}`
+    $('summary-contrast').textContent = !seen.length ? '' : low.size
+      ? `⚠ Hard to see: ${[...low].map(([n, r]) => `${n.toLowerCase()} ${r.toFixed(1)}:1`).join(', ')}`
       : `Contrast: ${worst[1].toFixed(1)}:1 or better (${worst[1] >= 7 ? 'Excellent' : worst[1] >= 4.5 ? 'Good' : 'Fair'})`;
-    $('summary-contrast').classList.toggle('is-warning', low.length > 0);
+    $('summary-contrast').classList.toggle('is-warning', low.size > 0);
     const el = $('summary-notes');
     const msg = notes.join(' ');
     if (el.textContent !== msg) el.textContent = msg;
@@ -5285,7 +5496,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     Object.entries(LENGTH_SLIDERS).forEach(([id, [owner, key]]) => {
       const base = $(id);
       let box = base;
-      const lo = +base.min, hi = +base.max;
+      const initialMin = +base.min, initialMax = +base.max;
       if (base.type === 'range') {
         const row = document.createElement('div');
         row.className = 'exact-row';
@@ -5303,6 +5514,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       box.addEventListener('change', () => {
         const mm = parseFloat(box.value) * UNIT_MM[typedUnit()];
         if (Number.isFinite(mm)) {
+          const lo = base.type === 'range' ? +base.min : initialMin;
+          const hi = base.type === 'range' ? +base.max : initialMax;
           const v = +Math.max(lo, Math.min(hi, mm)).toFixed(3);
           owner()[key] = v;
           if (Math.abs(v - mm) > 0.01) showToast(`That is outside the range. Set to ${fmtLen(v)}.`);
@@ -5369,7 +5582,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
   let draftFailed = false;
   function saveDraft() {
     const kept = saveDoc() && libraryWorks, it = doc.id && findPaper(doc.id);
-    const about = { doc: { id: doc.id, kind: doc.kind, name: doc.name, folder: doc.folder, modified: it ? it.modified : '' }, page: state.currentPage };
+    const about = { profile: profileStore.activeProfileId, doc: { id: doc.id, kind: doc.kind, name: doc.name, folder: doc.folder, modified: it ? it.modified : '' }, page: state.currentPage };
     try {
       localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify({ ...about, paper: snapshotConfig(), writing: snapshotWriting() }));
       draftFailed = false;
@@ -5763,6 +5976,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     }
   }
 
+  // Older papers can use a wider range than the standard slider. Keep the design
+  // intact and let both the slider and the exact input reach its saved value.
+  function syncRange(id, value) {
+    const input = $(id);
+    input.dataset.usualMin ??= input.min;
+    input.dataset.usualMax ??= input.max;
+    input.dataset.usualStep ??= input.step;
+    input.min = Math.min(+input.dataset.usualMin, value);
+    input.max = Math.max(+input.dataset.usualMax, value);
+    input.step = input.dataset.usualStep;
+    input.value = value;
+    if (Math.abs(+input.value - value) > 0.00001) {
+      input.step = [1, 0.1, 0.01, 0.001].find(step => {
+        const steps = (value - +input.min) / step;
+        return step <= +input.dataset.usualStep && Math.abs(steps - Math.round(steps)) < 0.00001;
+      }) || 'any';
+      input.value = value;
+    }
+  }
+
   function syncZoneInspector() {
     const tmpl = LAYOUT_TEMPLATES[state.layoutMode] || LAYOUT_TEMPLATES.full;
     const t = tmpl[state.selectedZoneIndex];
@@ -5824,7 +6057,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     $('zone-lined-override-wrap').hidden = z.type !== 'lined';
     $('zone-spacing-override').checked = z.spacingOverride;
     $('zone-line-spacing-row').hidden = !z.spacingOverride;
-    $('zone-line-spacing').value = z.customLineSpacing;
+    syncRange('zone-line-spacing', z.customLineSpacing);
     $('val-zone-ls').textContent = fmtLen(z.customLineSpacing);
     $('zone-color-override').checked = !!z.lineColorOverride;
     $('zone-custom-line-color-row').hidden = !z.lineColorOverride;
@@ -5859,13 +6092,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     $('layout-mode').value = state.layoutMode;
     renderLayoutPicker();
 
-    $('line-spacing').value = state.lineSpacing;
+    syncRange('line-spacing', state.lineSpacing);
     $('val-line-spacing').textContent = fmtLen(state.lineSpacing);
-    $('line-gap').value = state.lineGap;
+    syncRange('line-gap', state.lineGap);
     $('val-line-gap').textContent = fmtLen(state.lineGap);
-    $('line-width').value = state.lineWidth;
+    syncRange('line-width', state.lineWidth);
     $('val-line-width').textContent = `${state.lineWidth.toFixed(2)} pt`;
-    $('line-opacity').value = state.lineOpacity;
+    syncRange('line-opacity', state.lineOpacity);
     $('val-line-opacity').textContent = `${state.lineOpacity}%`;
     $('line-pattern').value = state.linePattern;
     $('show-top-line').checked = state.showTopLine;
@@ -5876,9 +6109,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     $('subline-override').checked = state.sublineOverride;
     $('subline-override-controls').hidden = !state.sublineOverride;
     $('subline-pattern').value = state.sublinePattern;
-    $('subline-width').value = state.sublineWidth;
+    syncRange('subline-width', state.sublineWidth);
     $('val-subline-width').textContent = `${state.sublineWidth.toFixed(2)} pt`;
-    $('subline-opacity').value = state.sublineOpacity;
+    syncRange('subline-opacity', state.sublineOpacity);
     $('val-subline-opacity').textContent = `${state.sublineOpacity}%`;
     $('subline-color').value = state.sublineColor;
     $('subline-color-2').value = state.sublineColor;
@@ -5957,7 +6190,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     if (key === 'just-lines') {
       // Nothing but lines. Twenty millimeters leaves room for large writing, and the lines run off every side.
       Object.assign(state, {
-        layoutMode: 'full', edgeToEdge: true, lineSpacing: 20, lineWidth: 4, showTopLine: false, sublineMode: 'none',
+        layoutMode: 'full', edgeToEdge: true, lineSpacing: 20, lineWidth: 8, showTopLine: false, sublineMode: 'none',
         showLeftMargin: false, closeLeftEnds: false, closeRightEnds: false, bgColor: '#ffffff', mainLineColor: '#000000',
         fieldNameOn: false, fieldDateOn: false, fieldTitleOn: false, fieldPageNumOn: false, zones: [newZone('lined', 0)], selectedZoneIndex: 0
       });
@@ -5990,9 +6223,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       });
     } else if (key === 'low-glare-yellow') {
       Object.assign(state, {
-        layoutMode: 'full', lineSpacing: 17, lineGap: 0, lineWidth: 3.5,
+        layoutMode: 'full', lineSpacing: 17, lineGap: 0, lineWidth: 7,
         showTopLine: false, sublineMode: 'none', sublineOverride: false,
-        showLeftMargin: true, leftMarginOffset: 25, leftMarginWidth: 3, leftMarginColor: '#000000',
+        showLeftMargin: true, leftMarginOffset: 25, leftMarginWidth: 5, leftMarginColor: '#000000',
         closeLeftEnds: false, closeRightEnds: false,
         bgColor: '#fff59d', mainLineColor: '#000000', endCapColor: '#000000', labelTextColor: '#000000',
         fieldStyleOverride: false,
@@ -6026,7 +6259,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
         layoutMode: 'full', lineSpacing: 14, lineWidth: 3, showTopLine: true, sublineMode: 'none', showLeftMargin: false, closeLeftEnds: false, closeRightEnds: false,
         bgColor: '#ffffff', mainLineColor: '#000000', fieldNameOn: true, fieldDateOn: true, fieldTitleOn: false, fieldPageNumOn: false, zones: [lined(0)], selectedZoneIndex: 0
       });
-      if (key === 'first-letters') Object.assign(state, { lineSpacing: 22, lineGap: 9, lineWidth: 3.5, sublineMode: 'half', sublineOverride: true, sublinePattern: 'dashed', sublineWidth: 2, sublineOpacity: 100 });
+      if (key === 'first-letters') Object.assign(state, { lineSpacing: 22, lineGap: 9, lineWidth: 6, sublineMode: 'half', sublineOverride: true, sublinePattern: 'dashed', sublineWidth: 2.5, sublineOpacity: 100 });
+      else if (key === 'short-answers') Object.assign(state, {
+        lineSpacing: 30, lineGap: 10, lineWidth: 8, closeLeftEnds: true, closeRightEnds: true, endCapColor: '#000000',
+        fieldNameOn: false, fieldDateOn: false
+      });
+      else if (key === 'extra-large-grid') Object.assign(state, {
+        fieldNameOn: false, fieldDateOn: false,
+        zones: [Object.assign(newZone('graph', 0), { graphSize: 30, graphWidth: 3, graphMajorEvery: 0, borderShow: false, graphFitMode: 'snap' })]
+      });
       else if (key === 'big-math') Object.assign(state, { layoutMode: 'half-v', splitV: 80, zoneGap: 6, lineSpacing: 20, showTopLine: false, zones: [Object.assign(newZone('graph', 0), { graphSize: 20, graphWidth: 2.5, graphMajorEvery: 0, borderShow: false }), lined(1, 'Answer')] });
       else if (key === 'shopping') Object.assign(state, { layoutMode: 'half-h', zoneGap: 10, lineSpacing: 16, lineWidth: 2.5, showTopLine: true, ...checks, fieldNameLabel: 'Store:', zones: [lined(0, 'Groceries'), lined(1, 'Other Things')] });
       else if (key === 'to-do') Object.assign(state, { layoutMode: 'half-v', splitV: 50, zoneGap: 8, lineSpacing: 17, lineWidth: 2.5, showTopLine: true, ...checks, fieldNameOn: false, zones: [lined(0, 'Do First'), lined(1, 'Do Later')] });
@@ -6043,8 +6284,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       else if (key === 'word-list') Object.assign(state, { layoutMode: 'half-h', zoneGap: 10, lineSpacing: 18, zones: [lined(0, 'Words'), lined(1, 'Practice')] });
       else if (key === 'notebook') Object.assign(state, { lineSpacing: 10, lineWidth: 2.25, showTopLine: false, showLeftMargin: true, leftMarginOffset: 25, leftMarginWidth: 2.5, leftMarginColor: '#cc0000' });
       else if (key === 'cornell') Object.assign(state, { layoutMode: 'top-q-bot-half', splitV: 76, splitH: 33, lineSpacing: 12, lineWidth: 2.25, fieldNameOn: false, fieldTitleOn: true, zones: [lined(0, 'Key Words'), lined(1, 'Notes'), lined(2, 'Summary')] });
-      else if (key === 'letter') Object.assign(state, { lineSpacing: 14, lineWidth: 2.5, showTopLine: false, marginTop: 22, marginBottom: 20, marginLeft: 20, marginRight: 20, bgColor: '#fdf6e3', fieldNameOn: false, fieldDateOn: false });
+      else if (key === 'letter') Object.assign(state, { lineSpacing: 16, lineWidth: 3, showTopLine: false, marginTop: 22, marginBottom: 20, marginLeft: 20, marginRight: 20, bgColor: '#fdf6e3', fieldNameOn: false, fieldDateOn: false });
     }
+    // Keep extra-bold ruling away from the smaller name and date fields.
+    if (key === 'first-letters' || key === 'low-glare-yellow') Object.assign(state, {
+      fieldStyleOverride: true, fieldShape: 'underline', fieldPattern: 'solid', fieldWidth: 2.5, fieldFontSize: 16
+    });
     // Large-print labels on the examples that have headings
     if (state.zones.some(z => z.label)) Object.assign(state, { fieldStyleOverride: true, fieldShape: 'underline', fieldPattern: 'solid', fieldWidth: state.lineWidth, fieldFontSize: 18 });
     state.zones.forEach(z => colorZone(z, inkPalette(state.bgColor)));
@@ -6183,9 +6428,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       if (fillable) [...getTypingBoxes(pageNum), ...(withWriting ? getNoteBoxes(pageNum, W, H) : [])].forEach(b => {
         const em = b.size / MM_TO_PT;
         const note = b.kind === 'floating', multi = note || b.kind === 'area' || b.kind === 'note';
-        // Single-line boxes are placed so the words sit on the printed line
-        const top = multi ? b.top : b.base - em * 0.97;
-        const h = multi ? b.h : em * 1.24;
+        // Keep guided rows' hit areas disjoint, even for handwriting-sized letters.
+        const top = multi ? b.top : Math.max(b.rowTop ?? 0, b.base - em * 0.97);
+        const h = multi ? b.h : Math.min(b.rowBottom ?? H, H, b.base + em * 0.27) - top;
         const w = b.w;
         const val = note ? b.text : withWriting ? pageTextData[b.key] || '' : '';
         const pad = note ? 1.5 : TEXT_PAD_MM, lead = note ? 1.25 : 1.2;
@@ -6193,7 +6438,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
         let ap = '';
         if (val) {
           const lines = note ? b.lines : multi ? wrapLines(val, w - TEXT_PAD_MM * 2, b.size) : [val];
-          const first = multi ? h - em * 0.95 - (note ? 1.2 : 0) : em * 0.27;
+          const first = multi ? h - em * 0.95 - (note ? 1.2 : 0) : top + h - b.base;
           const card = note && !b.plain ? `${rgbPdf(NOTE_FILL)} rg ${rgbPdf(NOTE_EDGE)} RG 1.5 w 0.75 0.75 ${n(w * MM_TO_PT - 1.5)} ${n(h * MM_TO_PT - 1.5)} re B ` : '';
           const body = `${card}/Tx BMC q BT ${da} ${n(pad * MM_TO_PT)} ${n(first * MM_TO_PT)} Td ${n(b.size * lead)} TL ${lines.map(l => `${pdfShow(l, false)} T*`).join(' ')} ET Q EMC`;
           ap = `/AP << /N ${addObj(stream(`/Type /XObject /Subtype /Form /BBox [0 0 ${X(w)} ${X(h)}] /Resources << /Font << /${fieldFont} ${font(false)} 0 R >> >>`, body))} 0 R >>`;
@@ -6446,6 +6691,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     const a = document.createElement('a');
     a.href = url;
     a.download = filename;
+    a.hidden = true;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => {
@@ -6480,7 +6726,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
   let printReady = false;
   function executePrint() {
     const pages = checkedPrintPages();
-    if (!pages) return;
+    if (!pages || !readyForOutput({ pages, ...printOptions() })) return;
     fillPrintSheets(pages, Math.max(1, Math.min(100, parseInt($('print-copies').value, 10) || 1)));
     printReady = true;
     closeDialog();
@@ -6488,7 +6734,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
   }
   // Ctrl+P and the browser's own Print menu skip the Print window: print every page as it is now
   window.addEventListener('beforeprint', () => {
+    if (document.body.classList.contains('mode-home') || !$('splash-screen').hidden) {
+      $('print-pages-container').replaceChildren();
+      return;
+    }
     if (printReady) return;
+    const issue = psOn() ? psOutputWarning(psToPrint()) : printOptions().writing && writingOverflow()?.message;
+    if (issue) {
+      $('print-pages-container').replaceChildren(el('p', { textContent: issue }));
+      return;
+    }
     if (psOn()) psFill(psToPrint() || [], psCopies());
     else fillPrintSheets(Array.from({ length: state.pageCount }, (_, i) => i + 1), 1);
   });
@@ -6640,6 +6895,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     });
     $('print-custom-range').addEventListener('input', updatePrintSummary);
     const savePdf = (fillable, opts) => {
+      if (!readyForOutput(opts)) return;
       const bytes = buildPdfBytes(fillable, opts);
       triggerDownload(bytes, `${doc.name ? fileName({ name: doc.name }) : `clearline-${state.paperSize}-${state.orientation}`}${fillable ? ' (typing fields)' : ''}.pdf`, 'application/pdf');
       const n = opts.pages ? opts.pages.length : state.pageCount;
@@ -6653,6 +6909,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     $('btn-dl-pdf').addEventListener('click', () => savePdf(false, { writing: $('export-writing').checked }));
     $('btn-dl-fillable').addEventListener('click', () => savePdf(true, { writing: $('export-writing').checked }));
     $('btn-dl-odf').addEventListener('click', () => {
+      if (!readyForOutput({ writing: $('export-writing').checked })) return;
       triggerDownload(buildOdtBytes({ writing: $('export-writing').checked }), `${doc.name ? fileName({ name: doc.name }) : `clearline-${state.paperSize}-${state.orientation}`}.odt`, 'application/vnd.oasis.opendocument.text');
       showToast('Downloaded ODF (.odt) document with matched typing fields.');
     });
@@ -6948,7 +7205,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     $('left-margin-color').addEventListener('input', e => { state.leftMarginColor = e.target.value; updatePreview(); });
     $('end-cap-color').addEventListener('input', e => { state.endCapColor = e.target.value; updatePreview(); });
     $('label-text-color').addEventListener('input', e => { state.labelTextColor = e.target.value; updatePreview(); });
-    $('btn-auto-contrast').addEventListener('click', autoContrastColors);
+    $('btn-auto-contrast').addEventListener('click', applyStrongestContrast);
 
     document.querySelectorAll('[data-bg]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -7019,7 +7276,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       syncAllControls();
     });
 
-    window.addEventListener('resize', () => { applyScreenShape(); if (typeof state.zoom !== 'number') updatePreview(); });
+    window.addEventListener('resize', () => { applyScreenShape(); updatePreview(); });
   }
 
   // ========== DRAWING TOOLS ==========
@@ -7048,6 +7305,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
   const RIBBON_OF = { type: 'type', pen: 'draw', highlight: 'draw', eraser: 'draw', fill: 'draw', point: 'insert', line: 'insert', arrow: 'insert', rect: 'insert', circle: 'insert', label: 'insert', note: 'insert', select: 'edit' };
   const ribbonLast = { type: 'type', draw: 'pen', insert: 'line', edit: 'select' };
   function wireRibbon() {
+    $('typing-options').addEventListener('click', e => {
+      const b = e.currentTarget;
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? 'Hide typing options' : 'Typing options';
+    });
     const tabs = [...document.querySelectorAll('.rb-tab')];
     tabs.forEach((b, i) => {
       b.addEventListener('click', () => setWriteTool(ribbonLast[b.id.slice(5)]));
@@ -7087,7 +7350,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     });
     syncToolOptions();
     if (!quiet) announce(`${TOOL_INFO[tool][0]}. ${TOOL_INFO[tool][1]}`);
-    renderWriteAndInkLayers(state.currentPage);
+    if (appReady && document.body.classList.contains('mode-write-studio')) updatePreview();
+    else renderWriteAndInkLayers(state.currentPage);
   }
 
   function syncToolOptions() {
@@ -7212,12 +7476,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     commitWriting();
     const to = writingHistory.at + by;
     if (to < 0 || to >= writingHistory.list.length) { announce(by < 0 ? 'Nothing to undo' : 'Nothing to redo'); return; }
-    const page = writingHistory.list[by < 0 ? writingHistory.at : to].page;
+    const { page, continuation } = writingHistory.list[by < 0 ? writingHistory.at : to];
+    const resize = continuation && state.pageCount === (by < 0 ? continuation.last : continuation.previousCount);
+    if (resize) state.pageCount = by < 0 ? continuation.previousCount : continuation.last;
     writingHistory.at = to;
     putWriting(writingHistory.list[to]);
     selectedInk = -1;
     state.currentPage = Math.min(state.pageCount, page);
-    updatePreview();
+    if (resize) syncAllControls();
+    else updatePreview();
     writingChanged();
     clearTimeout(writingHistory.timer);
     syncWritingUndo();
@@ -7699,6 +7966,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       setText(b.key, el.value);
       if (b.kind === 'row') flowRow(b, boxes, boxEl, go);
       fit();
+      checkWritingFit();
     });
     if (multi) return el;
     el.addEventListener('keydown', e => {
@@ -7721,6 +7989,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
         setText(prev.key, p.value);
         go(prev, caret);
         flowRow(prev, boxes, boxEl, go);
+        checkWritingFit();
       }
     });
     return el;
@@ -7908,10 +8177,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     Object.assign(z, { borderColor: p.ink, customLineColor: p.ink, graphColor: p.grid, graphMajorColor: p.major, graphAxisColor: p.major, graphNumColor: p.ink });
   }
 
-  function useInkFor(bg) {
-    const p = inkPalette(bg);
+  function useInkFor(bg, p = inkPalette(bg)) {
     Object.assign(state, { mainLineColor: p.ink, sublineColor: p.soft, leftMarginColor: p.margin, endCapColor: p.ink, labelTextColor: p.ink, fieldColor: p.ink, fieldTextColor: p.ink });
     state.zones.forEach(z => colorZone(z, p));
+  }
+
+  function applyStrongestContrast() {
+    const ink = isDarkPaper(state.bgColor) ? '#ffffff' : '#000000';
+    useInkFor(state.bgColor, { ink, soft: ink, grid: ink, major: ink, margin: ink });
+    // Automatic guides normally inherit only 65% of the main line opacity.
+    if (!state.sublineOverride) {
+      const { width, pattern } = getEffectiveSubline();
+      Object.assign(state, { sublineOverride: true, sublineWidth: width, sublinePattern: pattern });
+    }
+    state.lineOpacity = state.sublineOpacity = 100;
+    syncAllControls();
+    showToast(`Using ${ink === '#ffffff' ? 'white' : 'black'} ink with main and guide lines at 100% darkness.`);
   }
 
   function autoContrastColors() {
@@ -8160,7 +8441,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
 
   const cleanFolder = f => String(f || '').split('/').map(p => p.trim()).filter(Boolean).slice(0, 5).join('/').slice(0, 200);
   const allPapers = () => profileStore.profiles[profileStore.activeProfileId].savedPapers;
-  const findPaper = id => Object.values(profileStore.profiles).flatMap(p => p.savedPapers).find(p => p.id === id);
+  const findPaper = id => allPapers().find(p => p.id === id);
+  const findAcrossProfiles = id => Object.values(profileStore.profiles).flatMap(p => p.savedPapers).find(p => p.id === id);
 
   function cleanPaperItem(it) {
     if (!it || typeof it !== 'object' || !it.config) return null;
@@ -8203,7 +8485,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       const mine = profileStore.profiles[id] || (profileStore.profiles[id] = { name: prof.name, savedPapers: [] });
       const have = new Set(mine.savedPapers.filter(p => !p.deleted).map(same));
       prof.savedPapers.forEach(p => {
-        const old = findPaper(p.id);
+        const old = findAcrossProfiles(p.id);
         if (old) {
           if (same(p) === same(old) && !p.deleted === !old.deleted) return;
           if (p.modified <= old.modified) {
@@ -8315,6 +8597,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     persistProfiles();
     await libraryWrites;
     if (libraryWorks && !libraryFailed) { libraryMoved = true; persistProfiles(); }
+    // Older drafts were not tagged with a profile. Check their owner after IndexedDB loads.
+    if (doc.id && !findPaper(doc.id) && findAcrossProfiles(doc.id)) openBlankPaper();
     const open = doc.id && findPaper(doc.id);
     if (!open) { if (doc.id) { doc.id = ''; doc.opened = ''; } }
     else if (doc.needsLoading || open.modified > (doc.modified || '')) openPaper(open, '', true);
@@ -8371,12 +8655,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     const box = $('doc-name');
     if (document.activeElement !== box) box.value = doc.name;
     box.placeholder = 'Untitled paper';
-    $('doc-status').textContent = libraryFailed ? 'Could not save. Download a copy.' : doc.id ? `Saved in ${doc.kind === 'template' ? 'My templates' : 'My papers'}${doc.folder ? `, ${doc.folder}` : ''}` : 'Not saved yet. Saves automatically.';
+    $('doc-status').textContent = libraryFailed ? 'Could not save. Download a copy.' : doc.id ? `Saved in ${doc.kind === 'template' ? 'My templates' : 'My papers'}${doc.folder ? `, ${doc.folder}` : ''}` : 'Your first change saves a copy.';
   }
 
   // item: a saved paper, or { name, config } for a new copy. view: 'design', 'write' or '' to stay.
   function openPaper(item, view = '', quiet = false) {
     if (appReady && !quiet) saveDraft();
+    if (ps.shown === 'now') ps.shown = '';
     clearTimeout(history.timer);
     clearTimeout(writingTimer);
     const saved = Boolean(item.id && findPaper(item.id));
@@ -8492,8 +8777,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
   // Indented like any JSON, but with lists of numbers kept on one line
   const oapfText = o => JSON.stringify(o, null, 2).replace(/\[\n\s+(-?[\d.eE+-]+(?:,\n\s+-?[\d.eE+-]+)*)\n\s+\]/g, (_, list) => `[${list.replace(/\n\s+/g, ' ')}]`) + '\n';
 
-  function toOapf(it) {
+  function toOapf(it, forPrint = false) {
     return withPaper(it.config, it.writing, () => {
+      // Match the editor's current wrapping for printing. Backups keep the original text.
+      if (forPrint) settleWriting();
       const { W, H, headerFields, fsStyle, zones } = computePageLayout(1);
       const pens = {}, items = [];
       const ink = (hex, opacity = 1) => mixHex(hex, state.bgColor, opacity);
@@ -8546,7 +8833,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
             ...(state.closeLeftEnds || state.closeRightEnds ? { ends: { ...(state.closeLeftEnds ? { left: end } : {}), ...(state.closeRightEnds ? { right: end } : {}) } } : {}),
             ...(g.marginX !== null ? { verticals: [{ x: mmN(g.marginX), pen: pen('margin', ink(state.leftMarginColor), state.leftMarginWidth, state.leftMarginPattern), role: 'margin' }] } : {}),
             ...(row ? { writing: { ...words(row), baseline: mmN(row.base - g.innerY) } } : {}),
-            ...(note ? { margin: { ...words(note), y: mmN(note.top - g.innerY), height: mmN(note.h), lineHeight: 1.2, parts: state.leftMarginSubLines, ...(state.leftMarginSubLines > 1 ? { pen: pen('margin-guide', ink(state.leftMarginColor, 0.6), Math.max(0.5, state.leftMarginWidth * 0.5), 'dotted') } : {}) } } : {})
+            ...(note ? { margin: { ...words(note), y: mmN(note.top - g.innerY), height: mmN(note.h), lineHeight: 1.2, parts: state.leftMarginSubLines, ...(state.leftMarginSubLines > 1 ? { pen: pen('margin-guide', ink(state.leftMarginColor, MARGIN_GUIDE_OPACITY), Math.max(0.5, state.leftMarginWidth * 0.5), 'dotted') } : {}) } } : {})
           });
         } else if (c.type === 'graph') {
           const m = g.graph, major = graphMajors(c, m), labels = [], shapes = [];
@@ -8796,6 +9083,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     const pages = pagesOf(d), page = pages[index], sheet = d.sheets[page.sheet], W = sheet.size.width, H = sheet.size.height, font = fontOf(sheet);
     return withFont(font.other && pdf ? FONTS.arial : font, () => {
       const groups = [], faults = new Set(), words = [], paper = COLOR.test(sheet.color) ? sheet.color.slice(0, 7).toLowerCase() : '#ffffff';
+      let overflow = false;
       const items = listOf(sheet.items), byId = new Map(items.filter(i => typeof i.id === 'string').reverse().map(i => [i.id, i])), content = writing ? listOf(page.content) : [];
       const open = (kind, alt = '') => { const s = []; groups.push({ kind, alt, shapes: s }); return s; };
       const fault = what => faults.add(what);
@@ -8826,7 +9114,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       const area = (s, text, x, y, width, size, spacing, col, height) => {
         if (!nums(x, y, width, size)) return;
         const lines = wrapLines(text, Math.max(width, 0.5), size * MM_TO_PT);
-        (isNum(height) ? lines.slice(0, Math.max(1, Math.floor(height / (size * spacing) + 1e-6))) : lines).forEach((l, i) => say(s, l, x, y + size * (0.95 + i * spacing), size, col, false));
+        const limit = isNum(height) ? Math.max(1, Math.floor(height / (size * spacing) + 1e-6)) : lines.length;
+        if (lines.length > limit) overflow = true;
+        lines.slice(0, limit).forEach((l, i) => say(s, l, x, y + size * (0.95 + i * spacing), size, col, false));
       };
       const fillIn = str => str.replace(/\{page\}/g, String(index + 1)).replace(/\{pages\}/g, String(pages.length));
       const boxOf = i => (isObj(i.box) && nums(i.box.x, i.box.y, i.box.width, i.box.height) ? i.box : null);
@@ -8951,7 +9241,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
         if (!isObj(w)) { fault(`words in "${nameOf(i)}"`); return; }
         if (r && isNum(c.row) && (c.row < 1 || c.row > r.count)) { fault('words on a row the paper does not have'); return; }
         const top = r && isNum(c.row) && isObj(i.box) ? i.box.y + (c.row - 1) * (r.height + (r.gap || 0)) : 0, s = open('P');
-        if (isNum(w.baseline)) say(s, c.text, w.x, top + w.baseline, Math.min(w.size, w.size * w.width / Math.max(0.01, textWidthMm(c.text, w.size * MM_TO_PT))), color(w.color), false);
+        if (isNum(w.baseline)) {
+          const width = textWidthMm(c.text.trimEnd(), w.size * MM_TO_PT);
+          if (r && width > w.width + 0.05) overflow = true;
+          say(s, c.text, w.x, top + w.baseline, r ? w.size : Math.min(w.size, w.size * w.width / Math.max(0.01, width)), color(w.color), false);
+        }
         else area(s, c.text, w.x, top + w.y + (margin ? w.height * ((c.part || 1) - 1) : 0), w.width, w.size, w.lineHeight || 1.2, color(w.color), w.height);
         put.push(`${nameOf(i)}${isNum(c.row) ? `, row ${c.row}` : ''}${margin ? ', margin' : ''}: ${c.text}`);
       });
@@ -8969,7 +9263,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       const num = v => isNum(v) && Math.abs(v) < 1e6;
       const sound = ([k, v]) => (/^(t|color|fill|pattern|cap|text|href)$/.test(k) || typeof v === 'boolean' ? true : k === 'segs' ? v.every(g => g.slice(1).every(num)) : /^[whr]$/.test(k) ? num(v) && v >= 0 : Array.isArray(v) ? v.flat().every(num) : num(v));
       groups.forEach(g => { const all = g.shapes.length; g.shapes = g.shapes.filter(s => Object.entries(s).every(sound)); if (g.shapes.length < all) fault('a part whose place or size is wrong'); });
-      return { W, H, groups: groups.filter(g => g.shapes.length), font, paper, words: { sheet: sheet.description || '', page: page.description || '', printed: words, written: put }, faults: [...faults] };
+      return { W, H, groups: groups.filter(g => g.shapes.length), font, paper, overflow, words: { sheet: sheet.description || '', page: page.description || '', printed: words, written: put }, faults: [...faults] };
     });
   }
 
@@ -9072,7 +9366,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     const old = findPaper(item.id);
     if (old && !old.deleted && JSON.stringify([old.config, old.writing]) === JSON.stringify([item.config, item.writing])) return { item: old, notes };
     // Two versions of one paper: keep both
-    if (old) { item.id = newId(); item.name = freeName(item.name); }
+    if (findAcrossProfiles(item.id)) { item.id = newId(); item.name = freeName(item.name); }
     allPapers().push(item);
     return { item, notes };
   }
@@ -9087,7 +9381,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       return;
     }
     const file = `${fileName(it)}${kind === 'fillable' ? ' (typing fields)' : ''}.${kind === 'odt' ? 'odt' : 'pdf'}`;
-    const bytes = withPaper(it.config, it.writing, () => (kind === 'odt' ? buildOdtBytes() : buildPdfBytes(kind === 'fillable')));
+    const bytes = withPaper(it.config, it.writing, () => {
+      if (!readyForOutput()) return null;
+      return kind === 'odt' ? buildOdtBytes() : buildPdfBytes(kind === 'fillable');
+    });
+    if (!bytes) return;
     triggerDownload(bytes, file, kind === 'odt' ? 'application/vnd.oasis.opendocument.text' : 'application/pdf');
     showToast(`Downloaded "${file}".${kind !== 'odt' && pdfMissingChars ? ' Some letters are not in the PDF font and show as question marks. Use Print and choose "Save as PDF" to keep them.' : ''}`);
   }
@@ -9138,32 +9436,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
 
   // ========== HOME: templates, papers and folders ==========
   const EXAMPLES = [
+    ['Handwriting', [
+      ['first-letters', 'Handwriting Practice', 'Thick 6 pt lines with a lighter dashed guide for letter height.'],
+      ['short-answers', 'Short Answers', 'One box per answer, with extra-thick 8 pt borders on all four sides.'],
+      ['letter', 'Sentence Writing', 'Bold 3 pt lines spaced 16 mm apart on ivory paper.'],
+      ['word-list', 'Spelling Practice', 'Write a word on the left and copy it on the right.']
+    ]],
+    ['Math', [
+      ['extra-large-grid', 'Extra-Large Number Grid', 'Bold 30 mm squares across the page. Write one digit in each square to line up numbers.'],
+      ['big-math', 'Large Math Grid', '20 mm squares, one digit per square, with room for the answer'],
+      ['simple-graph', 'Graph Paper', '10 mm squares with a bold line every 5']
+    ]],
+    ['Lined paper', [
+      ['just-lines', 'Extra-Thick Lines', 'Black 8 pt lines spaced 20 mm apart across the full page.'],
+      ['wide-half', 'Writing With a Guide', 'A dotted middle line in each 25 mm row, with a red margin.'],
+      ['low-glare-yellow', 'Yellow Lined Paper', 'Thick black 7 pt lines spaced 17 mm apart on soft yellow paper.'],
+      ['ivory-ruled', 'Class Notes', 'Lines 12 mm apart with space for a title, name and date.'],
+      ['notebook', 'Notebook Paper', 'Lines 10 mm apart with a red margin.']
+    ]],
+    ['Study and work', [
+      ['draw-write', 'Draw and Write', 'Draw a picture above the lines and write about it below.'],
+      ['cornell', 'Study Notes', 'Key words, notes and a summary'],
+      ['planner', 'Day Planner', 'A schedule with a column for times, a to-do list and notes'],
+      ['meeting', 'Meeting Notes', 'Notes, decisions and next steps']
+    ]],
     ['Everyday', [
       ['shopping', 'Shopping List', 'Two columns, with a space to check off each item'],
       ['to-do', 'To-Do List', 'Do first and do later, with a space to check off each one'],
-      ['planner', 'Day Planner', 'A schedule with a column for times, a to-do list and notes'],
+      ['recipe', 'Recipe', 'Ingredients beside the steps, on ivory paper'],
       ['appointments', 'Appointments', 'Day and time beside who and where, 18 mm lines'],
       ['phone-message', 'Phone Message', 'Who called, their number, the message and what to do next'],
       ['phone-numbers', 'Phone Numbers', 'Names beside numbers, 18 mm lines'],
       ['medicines', 'Medicine List', 'Each medicine and amount, beside when to take it'],
       ['doctor', 'Doctor Visit', 'Questions to ask, and what the doctor said'],
-      ['bills', 'Bills and Budget', 'Each bill or item, beside the amount'],
-      ['recipe', 'Recipe', 'Ingredients beside the steps, on ivory paper']]],
-    ['Lined paper', [
-      ['just-lines', 'Thick Lines, Edge to Edge', '20 mm lines that run to the page edges'],
-      ['wide-half', 'Wide + Dotted Half', '25 mm lines with a dotted middle'],
-      ['low-glare-yellow', 'Low-Glare Yellow', '17 mm bold lines on soft yellow'],
-      ['ivory-ruled', 'Medium Buff Ruled', '12 mm lines on ivory paper'],
-      ['notebook', 'Bold Notebook', '10 mm lines with a red margin'],
-      ['first-letters', 'Handwriting Practice', '22 mm rows with a dashed midline and extra spacing'],
-      ['letter', 'Letter Paper', '14 mm lines on ivory, no labels']]],
-    ['School and work', [
-      ['cornell', 'Study Notes', 'Key words, notes and a summary'],
-      ['meeting', 'Meeting Notes', 'Notes, decisions and next steps'],
-      ['word-list', 'Word List', 'Two columns, 18 mm lines'],
-      ['draw-write', 'Split Draw & Write', 'Drawing box above writing lines'],
-      ['simple-graph', 'Graph Paper', '10 mm squares with a bold line every 5'],
-      ['big-math', 'Large Math Grid', '20 mm squares, one digit per square, with room for the answer']]]
+      ['bills', 'Bills and Budget', 'Each bill or item, beside the amount']
+    ]]
   ];
   function builtInPaper(key) {
     const start = clone(FACTORY_PAPER);
@@ -9204,12 +9511,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     return thumbs.get(key).cloneNode(true);
   }
 
+  function previewExample(name, summary, picture, actions) {
+    const view = $('example-view'), page = picture.cloneNode(true);
+    $('example-title').textContent = name + ' — Page 1';
+    view.replaceChildren(page);
+    view.setAttribute('aria-label', 'First page preview. ' + summary);
+    $('example-close').onclick = closeDialog;
+    $('example-actions').replaceChildren(...actions.map(action => button(action.textContent, '', () => {
+      closeDialog();
+      action.click();
+    }, action.classList.contains('btn-primary'))));
+    openDialog($('example-modal'), $('example-close'));
+    let zoom = 1;
+    const size = factor => {
+      const bounds = page.viewBox.baseVal;
+      const available = window.innerHeight * 0.9 - view.previousElementSibling.offsetHeight - $('example-actions').offsetHeight - 68;
+      const fit = Math.min(view.clientWidth - 24, Math.max(80, available) * bounds.width / bounds.height);
+      zoom = Math.max(1, Math.min(8, factor));
+      page.style.width = Math.max(1, fit * zoom) + 'px';
+      $('example-less').disabled = zoom === 1;
+      $('example-more').disabled = zoom === 8;
+      if (zoom === 1) view.scrollTo(0, 0);
+      if (document.activeElement?.disabled) view.focus();
+    };
+    $('example-less').onclick = () => size(zoom / 2);
+    $('example-more').onclick = () => size(zoom * 2);
+    $('example-fit').onclick = () => size(1);
+    size(1);
+  }
+
   function paperCard(name, summary, picture, buttons, exports, more) {
-    // Tapping the paper does what the first button does. That button is the one for keyboards and screen readers.
-    const tap = el('div', { className: 'paper-tap', title: `${buttons[0].textContent}: ${name}`, onclick: () => buttons[0].click() }, picture);
+    const preview = button('Preview', name, () => previewExample(name, summary, picture, buttons));
+    preview.setAttribute('aria-haspopup', 'dialog');
+    preview.insertAdjacentHTML('afterbegin', '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7M6 10h8M10 6v8"/></svg>');
+    // The Preview button provides the same action to keyboard and screen reader users.
+    const tap = el('div', { className: 'paper-tap', title: `Preview ${name}`, onclick: () => { preview.focus({ preventScroll: true }); preview.click(); } }, picture);
     tap.setAttribute('aria-hidden', 'true');
-    picture = tap;
-    const card = el('li', { className: 'paper-card' }, picture, el('h4', { textContent: name }), el('p', { textContent: summary }), el('div', { className: 'card-actions' }, ...buttons));
+    const card = el('li', { className: 'paper-card' }, tap, el('h4', { textContent: name }), el('p', { textContent: summary }), el('div', { className: 'card-actions' }, ...buttons, preview));
     [['Export', exports], ['More', more]].filter(([, list]) => list).forEach(([word, list]) => {
       const s = el('summary', { textContent: word });
       s.setAttribute('aria-label', `${word} for ${name}`);
@@ -9274,7 +9612,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     const templateCard = (it, own) => paperCard(it.name, it.text || paperSummary(it.config), thumbnail(own ? `${it.id}|${it.modified}` : `${it.key}|${userDefaults.paperSize}|${userDefaults.orientation}|${userDefaults.paperFont}`, it.config),
       [button('View and print', it.name, () => openPrintStudio(own ? `mine:${it.id}` : `example:${it.key}`), true), button(own ? 'Edit template' : 'Change design', it.name, () => (own ? openPaper(it, 'design') : startCopy(it, 'design'))),
         button('Write', `on a copy of ${it.name}`, () => startCopy(it, 'write'))], exportButtons(it), own ? moreButtons(it) : null);
-    $('home-templates').replaceChildren(...EXAMPLES.flatMap(([group, list]) => [
+    $('home-templates').replaceChildren(...EXAMPLES.filter(([group]) => !exampleGroup || group === exampleGroup).flatMap(([group, list]) => [
       el('h3', { className: 'folder-name', textContent: group }),
       el('ul', { className: 'paper-cards' }, ...list.map(([key, name, text]) => templateCard({ key, name, text, config: builtInPaper(key) }, false)))]));
     $('home-own-templates').replaceChildren(...templates.map(it => templateCard(it, true)));
@@ -9325,7 +9663,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     $('details-name').select();
   }
 
+  let exampleGroup = '';
   function wireHome() {
+    const categories = $('paper-categories');
+    for (const group of ['', ...EXAMPLES.map(([name]) => name)]) {
+      const choice = button(group || 'All examples', '', () => {
+        exampleGroup = group;
+        for (const b of categories.children) b.setAttribute('aria-pressed', String(b === choice));
+        renderHome();
+        announce((group || 'All examples') + ', ' + plural($('home-templates').querySelectorAll('.paper-card').length, 'paper'));
+      });
+      choice.setAttribute('aria-pressed', String(!group));
+      categories.append(choice);
+    }
     ['design', 'write'].forEach(view => $(`btn-home-${view}`).addEventListener('click', () => startNewPaper(view)));
     ['input', 'change'].forEach(ev => ['home-search', 'home-folder', 'home-sort'].forEach(id => $(id).addEventListener(ev, renderHome)));
     $('home-search').addEventListener('change', () => announce($('home-papers-count').textContent));
@@ -9354,7 +9704,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     $('btn-files-home').addEventListener('click', () => { setAppView('home'); $('papers-heading').focus(); });
     ['btn-open-file', 'btn-files-open'].forEach(id => $(id).addEventListener('click', () => $('open-paper-file').click()));
     $('open-paper-file').addEventListener('change', async e => { const files = [...e.target.files]; e.target.value = ''; await openPaperFiles(files); });
-    $('btn-dl-oapf').addEventListener('click', () => { saveDraft(); downloadOapf({ ...doc, ...(findPaper(doc.id) || {}), name: doc.name || 'Paper', config: snapshotConfig(), writing: hasWriting() ? snapshotWriting() : undefined }); });
+    $('btn-dl-oapf').addEventListener('click', () => {
+      saveDraft();
+      // Build a fresh file so even hidden pages and imported extensions stay private.
+      downloadOapf($('export-writing').checked ? psNow() : {
+        name: doc.name || 'Paper', kind: doc.kind, config: snapshotConfig()
+      });
+    });
     // Files can also be dropped anywhere on the app
     window.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
     window.addEventListener('drop', e => { if (e.dataTransfer.files.length) { e.preventDefault(); if (psOn()) psOpenFile(e.dataTransfer.files[0]); else openPaperFiles([...e.dataTransfer.files]); } });
@@ -9366,7 +9722,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
 
   const stack = (n, on) => pic(36, 30, Array.from({ length: n }, (_, i) => `<rect x="${3 + i * 5}" y="${2 + i * 3}" width="17" height="21" rx="1.2" stroke-width="1.6" fill="${on.includes(i) ? 'currentColor' : 'var(--ui-surface)'}"/>`).join(''));
   const sheetOf = (cells, wide) => pic(38, 32, `<rect x="${wide ? 2 : 7}" y="${wide ? 4 : 1}" width="${wide ? 34 : 24}" height="${wide ? 24 : 30}" rx="1.5"/>` + cells.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke-width="1.2"/>` + [0.3, 0.5, 0.7].map(f => ln(x + 1.8, y + h * f, x + w - 1.8, y + h * f, 'stroke-width="1"')).join('')).join(''));
-  const setPs = key => ({ now: () => ps[key], set: v => { ps[key] = v; psRender(); } });
+  const setPs = key => ({ now: () => ps[key], set: v => {
+    // The same sheet index can refer to different pages after a filter changes.
+    const anchor = ps.displayedPage;
+    ps[key] = v;
+    if (key === 'range' || key === 'per') {
+      const next = psSheets();
+      ps.at = Math.max(0, next ? next.findIndex(sheet => sheet.includes(anchor)) : 0);
+    }
+    psRender();
+  } });
   Object.assign(PICS, {
     'ps-color': pic(36, 30, '<rect x="7" y="1" width="22" height="28" rx="1.5" stroke-width="1.6" fill="currentColor" fill-opacity="0.35"/>' + [8, 14, 20].map(y => ln(11, y, 25, y)).join('')),
     'ps-writing': pic(36, 30, PAGE_BOX + ln(11, 22, 25, 22) + '<path d="M11 17c2-6 4-9 5-8s-3 8-1 8 3-4 4-4-1 4 1 4 2-2 4-3" stroke-width="1.8"/>')
@@ -9456,6 +9821,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     const list = sheets && sheets.length ? sheets : psAll();
     ps.at = Math.max(0, Math.min(ps.at, list.length - 1));
     const screen = $('ps-screen').value ? $('ps-screen').value.split(',') : null, shown = list[ps.at], sheet = psSheet(shown, { screen }), page = psPage(shown[0]), svg = $('ps-svg');
+    ps.displayedPage = shown[0];
     withFont(sheet.font, () => drawGroups(svg, sheet.W, sheet.H, sheet.groups));
     const vp = $('ps-viewport'), cs = getComputedStyle(vp), room = [Math.max(180, vp.clientWidth - parseFloat(cs.paddingLeft) * 2 - 6), Math.max(260, vp.clientHeight - parseFloat(cs.paddingTop) * 2 - 6)];
     const wide = room[0] / (sheet.W * PX_PER_MM), scale = ps.zoom === 'fit' ? Math.min(wide, room[1] / (sheet.H * PX_PER_MM)) : ps.zoom === 'width' ? wide : ps.zoom;
@@ -9484,8 +9850,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     setText('ps-faults', faults.length ? `Not everything in this file could be shown: ${faults.join('; ')}.` : '');
     setText('ps-size-note', sheet.cut ? 'The page is larger than the paper in the printer, so its edges will be cut off. Choose “Fit the sheet” to print all of it.' : '');
     const count = psToPrint(), copies = psCopies(), size = PAPER_SIZES_MM[$('ps-paper').value], total2 = count ? count.length * copies : 0;
-    setText('ps-summary', !count ? '' : !count.length ? 'There are no pages to print.' : `Prints ${plural(total2, 'sheet')}${size ? ` of ${size.name}` : ''}${copies > 1 ? `, ${copies} copies` : ''}.`);
-    ['ps-print', 'ps-pdf'].forEach(id => { $(id).disabled = !total2; });
+    const warning = psOutputWarning(count);
+    setText('ps-summary', warning || (!count ? '' : !count.length ? 'There are no pages to print.' : `Prints ${plural(total2, 'sheet')}${size ? ` of ${size.name}` : ''}${copies > 1 ? `, ${copies} copies` : ''}.`));
+    ['ps-print', 'ps-pdf'].forEach(id => { $(id).disabled = !total2 || !!warning; });
+  }
+  function psOutputWarning(list, pdf = false) {
+    if (!list || !$('ps-writing').checked) return '';
+    const index = list.flat().find(i => typeof i === 'number' && psPage(i, pdf).overflow);
+    return index === undefined ? '' : `Writing does not fit on page ${index + 1}. Make room in Write Studio or turn off Writing and drawing to print a blank copy.`;
   }
   const psAll = () => { const n = pagesOf(ps.doc).length, per = +ps.per; return Array.from({ length: Math.ceil(n / per) }, (_, i) => Array.from({ length: per }, (_, k) => i * per + k).filter(k => k < n)); };
   const psCopies = () => Math.max(1, Math.min(100, parseInt($('ps-copies').value, 10) || 1));
@@ -9508,6 +9880,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
   }
   function psPrint(list = psToPrint(), copies = psCopies()) {
     if (!list || !list.length) return;
+    const warning = psOutputWarning(list);
+    if (warning) { showToast(warning); return; }
     psFill(list, copies);
     printReady = true;
     setTimeout(printNow, 100);
@@ -9535,6 +9909,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
   async function psPdf() {
     const list = psToPrint();
     if (!list || !list.length) return;
+    const warning = psOutputWarning(list, true);
+    if (warning) { showToast(warning); return; }
     const btn = $('ps-pdf');
     btn.disabled = true;
     try {
@@ -9591,7 +9967,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     const [kind, id] = [v.split(':')[0], v.slice(v.indexOf(':') + 1)];
     if (kind === 'file' && ps.docs[id]) return psShow(ps.docs[id], v, keep);
     const it = kind === 'mine' ? allPapers().find(p => p.id === id && !p.deleted) : kind === 'example' ? EXAMPLES.flatMap(g => g[1]).filter(e => e[0] === id).map(([key, name]) => ({ name, config: builtInPaper(key) }))[0] : null;
-    return psShow(toOapf(it || psNow()), it ? v : 'now', keep);
+    return psShow(toOapf(it || psNow(), true), it ? v : 'now', keep);
   }
   function psReadFile(text, name) {
     const docs = readOapf(text), was = { docs: ps.docs, fileName: ps.fileName, doc: ps.doc, source: ps.source };
@@ -9620,7 +9996,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     $('ps-open').addEventListener('click', () => $('ps-file').click());
     $('ps-file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) psOpenFile(f); });
     $('ps-source').addEventListener('change', e => { psChoose(e.target.value); announce(`Showing ${ps.doc.title}`); });
-    ['ps-color', 'ps-writing', 'ps-paper', 'ps-reverse', 'ps-collate', 'ps-outline', 'ps-screen'].forEach(id => $(id).addEventListener('change', psRender));
+    ['ps-color', 'ps-writing', 'ps-paper', 'ps-collate', 'ps-outline', 'ps-screen'].forEach(id => $(id).addEventListener('change', psRender));
+    $('ps-reverse').addEventListener('change', () => {
+      ps.at = ps.range === 'now' ? Math.max(0, psSheets().findIndex(sheet => sheet.includes(ps.displayedPage))) : 0;
+      psRender();
+    });
     ['ps-pages', 'ps-copies', 'ps-percent'].forEach(id => $(id).addEventListener('input', psRender));
     ['ps-copies', 'ps-percent'].forEach(id => $(id).addEventListener('change', e => { e.target.value = Math.max(+e.target.min, Math.min(+e.target.max, parseFloat(e.target.value) || +e.target.defaultValue)); psRender(); }));
     const go = by => { ps.at += by; psRender(); $('ps-viewport').scrollTo(0, 0); };
@@ -9670,11 +10050,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     showToast(`Opened "${item.name}"${opened.length > 1 ? ` and ${opened.length - 1} more` : ''}.${notes.length ? ` ${notes.join(' ')}` : ''}`);
   }
 
+  function switchProfile(id, removeId = '') {
+    saveDraft();
+    if (removeId) delete profileStore.profiles[removeId];
+    profileStore.activeProfileId = id;
+    persistProfiles();
+    thumbs.clear();
+    $('home-search').value = '';
+    $('home-folder').value = '*';
+    $('example-view').replaceChildren();
+    $('print-pages-container').replaceChildren();
+    printReady = false;
+    Object.assign(ps, { docs: [], doc: null, fileName: '', source: 'now', shown: '', at: 0, range: 'all' });
+    ps.pages.clear();
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    openBlankPaper();
+    psChoose('now', false);
+    renderProfilesUI();
+  }
+
   function wireProfiles() {
     $('profile-select').addEventListener('change', e => {
-      profileStore.activeProfileId = e.target.value;
-      persistProfiles();
-      renderProfilesUI();
+      switchProfile(e.target.value);
       announce(`Switched to profile ${e.target.options[e.target.selectedIndex].text}`);
     });
     $('btn-create-profile').addEventListener('click', () => {
@@ -9682,10 +10079,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       if (!name) { showToast('Enter a profile name first.'); return; }
       const id = 'p_' + Date.now();
       profileStore.profiles[id] = { name, savedPapers: [] };
-      profileStore.activeProfileId = id;
       $('new-profile-name').value = '';
-      persistProfiles();
-      renderProfilesUI();
+      switchProfile(id);
       showToast(`Created profile "${name}".`);
     });
     $('btn-rename-profile').addEventListener('click', () => {
@@ -9703,10 +10098,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       const papers = profileStore.profiles[profileStore.activeProfileId].savedPapers.length;
       const delName = profileStore.profiles[profileStore.activeProfileId].name;
       if (!confirm(`Delete profile "${delName}" and its ${plural(papers, 'saved paper')}? This cannot be undone.`)) return;
-      delete profileStore.profiles[profileStore.activeProfileId];
-      profileStore.activeProfileId = Object.keys(profileStore.profiles)[0];
-      persistProfiles();
-      renderProfilesUI();
+      switchProfile(keys.find(id => id !== profileStore.activeProfileId), profileStore.activeProfileId);
       showToast(`Deleted profile "${delName}".`);
     });
     $('btn-reconnect-file').addEventListener('click', reconnectFile);
@@ -10524,7 +10916,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       $(id).classList.toggle('is-active', v === view);
       $(id).setAttribute('aria-pressed', String(v === view));
     });
-    $(view === 'write' ? 'btn-mode-write' : 'btn-mode-touch').click();
+    $(view === 'write' ? 'btn-mode-write' : 'btn-mode-clean').click();
+    $('back-to-tools').textContent = view === 'write' ? 'Go to tools' : 'Go to settings';
     if (view === 'home') renderHome();
     if (view === 'print') psChoose(ps.source, true);
     // The button that was used may be gone now
@@ -10532,7 +10925,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     if (!quiet) announce({ home: 'Home', design: 'Design Studio', write: 'Write Studio', print: 'Print Studio' }[view]);
   }
   function wireAppViewSwitcher() {
-    Object.entries(VIEWS).forEach(([v, id]) => $(id).addEventListener('click', () => setAppView(v)));
+    Object.entries(VIEWS).forEach(([v, id]) => $(id).addEventListener('click', () => {
+      if (v === 'print' && !psOn()) openPrintStudio('now');
+      else setAppView(v);
+    }));
   }
 
   // ========== READ ALOUD AND COPY ==========
@@ -10591,7 +10987,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
       if (e.key === 'Escape' && dialogEl && dialogEl !== $('splash-screen')) { closeDialog(); return; }
       if (!(e.ctrlKey || e.metaKey) || e.altKey || dialogEl) return;
       const key = e.key.toLowerCase();
-      if (key === 'p') { e.preventDefault(); if (psOn()) psPrint(); else openPrintModal(); return; }
+      if (key === 'p') {
+        e.preventDefault();
+        if (document.body.classList.contains('mode-home')) showToast('Choose View and print on the paper you want to print.');
+        else if (psOn()) psPrint();
+        else openPrintModal();
+        return;
+      }
       if (psOn()) return;
       if (key !== 'z' && key !== 'y') return;
       const by = key === 'y' || e.shiftKey ? 1 : -1;
@@ -10602,25 +11004,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
     });
   }
 
-  // On stacked screens, one button goes back and forth between the settings and the paper
+  // In-flow shortcuts leave the full screen available for controls and handwriting.
   function wireJumpButton() {
-    const btn = $('btn-jump'), stage = document.querySelector('.preview-stage');
-    let atPaper = false;
-    new IntersectionObserver(([e]) => {
-      atPaper = e.isIntersecting;
-      btn.textContent = atPaper ? 'Go to settings' : 'Go to paper';
-    }, { rootMargin: '-40% 0px -40% 0px' }).observe(stage);
-    btn.addEventListener('click', () => {
-      const h = $(atPaper ? 'controls-heading' : 'preview-heading');
-      (atPaper ? document.querySelector('.controls-panel') : stage).scrollIntoView({ block: 'start' });
-      h.focus({ preventScroll: true });
+    $('continue-writing').addEventListener('click', continueWriting);
+    const go = (target, focus) => {
+      focus.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+    };
+    document.querySelectorAll('#btn-jump, [data-to-paper]').forEach(b => {
+      b.addEventListener('click', () => go($('back-to-tools'), $('preview-viewport')));
+    });
+    $('back-to-tools').addEventListener('click', () => {
+      if (state.interactionMode === 'write') go($('ribbon'), document.querySelector('.rb-tab[aria-selected="true"]'));
+      else go(document.querySelector('.controls-panel'), $('controls-heading'));
     });
   }
 
   function loadDraft() {
     try {
       const d = JSON.parse(localStorage.getItem(STORAGE_KEY_DRAFT));
-      if (!d) return;
+      if (!d || (d.profile && d.profile !== profileStore.activeProfileId)) return;
       if (d.doc && typeof d.doc === 'object') doc = { id: String(d.doc.id || ''), kind: d.doc.kind === 'template' ? 'template' : 'paper', name: String(d.doc.name || ''), folder: cleanFolder(d.doc.folder), modified: String(d.doc.modified || ''), opened: '', needsLoading: !d.paper };
       if (!d.paper) return;
       Object.assign(state, sanitizePaper(d.paper));
@@ -10632,6 +11035,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
 
   function startNewPaper(view = '') {
     saveDraft(); // the last words typed may not be saved yet
+    return openBlankPaper(view);
+  }
+
+  function openBlankPaper(view = '') {
     Object.assign(state, clone(FACTORY_PAPER));
     state.zones = [defaultZoneContent('lined')];
     applyUserDefaultsToState(false);
@@ -10645,6 +11052,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
   loadPrefs();
   loadUserDefaults();
   await loadFonts(); // words are measured in their own font, so it has to be here first
+  loadProfiles();
   loadDraft();
   populatePaperSizes();
   buildExactInputs();
@@ -10663,7 +11071,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
   wireShortcuts();
   wireJumpButton();
   wireProfiles();
-  loadProfiles();
   syncAllControls();
   appReady = true;
   if (!doc.unsaved) doc.opened = docContent();
